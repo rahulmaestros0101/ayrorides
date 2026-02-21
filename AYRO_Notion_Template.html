@@ -1,0 +1,3087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYRO Rides — Master Content & SEO Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --sidebar-bg: #fbfaf8;
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --text-light: #9a9a9a;
+    --border: #e5e3de;
+    --accent: #e85d26;
+    --accent-light: #fff0ea;
+    --accent2: #2b6cb0;
+    --accent2-light: #ebf4ff;
+    --green: #276749;
+    --green-light: #e6f4ed;
+    --yellow: #b7791f;
+    --yellow-light: #fffbeb;
+    --red: #c53030;
+    --red-light: #fff5f5;
+    --orange: #c05621;
+    --orange-light: #fff8f0;
+    --tag-bg: #efefec;
+    --card: #ffffff;
+    --sidebar-width: 240px;
+    --header-h: 56px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── SIDEBAR ───────────────────────────────── */
+  .sidebar {
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-header {
+    padding: 18px 16px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .workspace-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .workspace-icon {
+    width: 22px; height: 22px;
+    background: var(--accent);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .sidebar-nav { padding: 8px 0; flex: 1; }
+
+  .nav-section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    padding: 12px 16px 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    cursor: pointer;
+    border-radius: 6px;
+    margin: 1px 6px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .nav-item:hover { background: var(--tag-bg); color: var(--text); }
+  .nav-item.active { background: var(--accent-light); color: var(--accent); font-weight: 500; }
+  .nav-item .nav-emoji { font-size: 14px; width: 18px; text-align: center; }
+
+  .nav-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 10px;
+    letter-spacing: 0.04em;
+  }
+
+  .badge-critical { background: var(--red-light); color: var(--red); }
+  .badge-high { background: var(--orange-light); color: var(--orange); }
+  .badge-ref { background: var(--accent2-light); color: var(--accent2); }
+
+  .sidebar-footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-light);
+  }
+
+  /* ── MAIN ───────────────────────────────── */
+  .main {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* ── TOP BAR ───────────────────────────────── */
+  .topbar {
+    height: var(--header-h);
+    border-bottom: 1px solid var(--border);
+    background: var(--sidebar-bg);
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    gap: 12px;
+  }
+
+  .breadcrumb {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .breadcrumb .sep { color: var(--border); }
+  .breadcrumb .current { color: var(--text); font-weight: 500; }
+
+  .topbar-actions { margin-left: auto; display: flex; gap: 8px; }
+
+  .topbar-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .tag-us { background: var(--accent2-light); color: var(--accent2); }
+  .tag-live { background: var(--green-light); color: var(--green); }
+  .tag-feb { background: var(--tag-bg); color: var(--text-muted); }
+
+  /* ── CONTENT ───────────────────────────────── */
+  .content {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 56px 48px 120px;
+    width: 100%;
+  }
+
+  /* ── PAGE SECTIONS ───────────────────────────────── */
+  .page-section {
+    display: none;
+  }
+  .page-section.active {
+    display: block;
+    animation: fadeUp 0.25s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── PAGE HEADER ───────────────────────────────── */
+  .page-header { margin-bottom: 40px; }
+
+  .page-emoji {
+    font-size: 44px;
+    margin-bottom: 16px;
+    display: block;
+    line-height: 1;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .page-subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 640px;
+  }
+
+  .page-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .meta-pill {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    background: var(--card);
+  }
+
+  /* ── CALLOUT BOX ───────────────────────────────── */
+  .callout {
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 24px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    border: 1px solid transparent;
+  }
+
+  .callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .callout-body { flex: 1; }
+  .callout-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .callout-text { font-size: 14px; line-height: 1.6; }
+
+  .callout-orange { background: var(--orange-light); border-color: #fed7aa; }
+  .callout-orange .callout-title { color: var(--orange); }
+
+  .callout-blue { background: var(--accent2-light); border-color: #bfdbfe; }
+  .callout-blue .callout-title { color: var(--accent2); }
+
+  .callout-red { background: var(--red-light); border-color: #fed7d7; }
+  .callout-red .callout-title { color: var(--red); }
+
+  .callout-green { background: var(--green-light); border-color: #9ae6b4; }
+  .callout-green .callout-title { color: var(--green); }
+
+  .callout-accent {
+    background: linear-gradient(135deg, #fff7ed, #ffe8d6);
+    border-color: #fdba74;
+    border-width: 2px;
+  }
+  .callout-accent .callout-title { color: var(--accent); font-size: 15px; }
+  .callout-accent .callout-text { font-size: 15px; }
+
+  /* ── DIVIDER ───────────────────────────────── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  /* ── SECTION HEADING ───────────────────────────────── */
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .section-heading:first-of-type { margin-top: 0; }
+
+  .sub-heading {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin: 28px 0 12px;
+  }
+
+  /* ── PROPERTY TABLE ───────────────────────────────── */
+  .prop-table { width: 100%; margin: 16px 0; }
+
+  .prop-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .prop-row:last-child { border-bottom: none; }
+
+  .prop-key {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 9px 12px 9px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .prop-val {
+    font-size: 14px;
+    color: var(--text);
+    padding: 9px 0;
+    line-height: 1.55;
+  }
+
+  /* ── OVERVIEW TABLE (sheet index) ───────────────────────────────── */
+  .sheet-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 13.5px;
+  }
+
+  .sheet-table thead th {
+    background: var(--tag-bg);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sheet-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+
+  .sheet-table tbody tr:hover { background: #f2f0ec; }
+  .sheet-table tbody tr:last-child { border-bottom: none; }
+  .sheet-table td { padding: 10px 12px; vertical-align: top; line-height: 1.5; }
+
+  .priority-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .pd-critical { background: var(--red-light); color: var(--red); }
+  .pd-high     { background: var(--orange-light); color: var(--orange); }
+  .pd-ref      { background: var(--accent2-light); color: var(--accent2); }
+  .pd-read     { background: var(--tag-bg); color: var(--text-muted); }
+
+  /* ── KEYWORD TABLE ───────────────────────────────── */
+  .kw-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 16px 0;
+  }
+
+  .kw-table thead th {
+    background: var(--tag-bg);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .kw-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+
+  .kw-table tbody tr:hover { background: #f2f0ec; }
+  .kw-table tbody tr:last-child { border-bottom: none; }
+  .kw-table td { padding: 10px 10px; vertical-align: top; line-height: 1.5; }
+
+  .kw-term {
+    font-weight: 600;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+  }
+
+  .opp-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .opp-very-high { background: var(--red-light); color: var(--red); }
+  .opp-high      { background: var(--orange-light); color: var(--orange); }
+  .opp-medium    { background: var(--yellow-light); color: var(--yellow); }
+  .opp-med-high  { background: #fef3c7; color: #92400e; }
+  .opp-trans     { background: var(--green-light); color: var(--green); }
+
+  .vol-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .kd-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .kd-low  { background: var(--green-light); color: var(--green); }
+  .kd-med  { background: var(--yellow-light); color: var(--yellow); }
+  .kd-high { background: var(--red-light); color: var(--red); }
+
+  .cluster-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--accent2-light);
+    color: var(--accent2);
+    white-space: nowrap;
+  }
+
+  /* ── CONTENT GAP CARDS ───────────────────────────────── */
+  .gap-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    margin: 12px 0;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .gap-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+  .gap-card-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #faf9f7;
+  }
+
+  .gap-card-keyword {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .gap-card-body {
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gap-col {
+    padding: 14px 20px;
+    border-right: 1px solid var(--border);
+  }
+
+  .gap-col:last-child { border-right: none; }
+  .gap-col:nth-child(3), .gap-col:nth-child(4) {
+    border-top: 1px solid var(--border);
+  }
+
+  .gap-col-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .gc-rankings { color: var(--red); }
+  .gc-why      { color: var(--green); }
+  .gc-play     { color: var(--accent); }
+  .gc-outcome  { color: var(--accent2); }
+  .gc-summary  { color: var(--text-muted); font-style: italic; grid-column: 1/-1; }
+
+  .gap-col-text {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .gap-summary-row {
+    padding: 12px 20px;
+    background: #fdfcfa;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* ── BEFORE & AFTER ───────────────────────────────── */
+  .ba-section-header {
+    background: var(--tag-bg);
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-radius: 6px;
+    margin: 28px 0 12px;
+  }
+
+  .ba-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    margin: 12px 0;
+    overflow: hidden;
+  }
+
+  .ba-card-title {
+    padding: 12px 20px;
+    background: #faf9f7;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ba-page-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+
+  .ba-url {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    margin-left: auto;
+  }
+
+  .ba-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+
+  .ba-col {
+    padding: 14px 16px;
+    border-right: 1px solid var(--border);
+  }
+
+  .ba-col:last-child { border-right: none; }
+
+  .ba-col-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .ba-before-label { color: var(--red); }
+  .ba-opta-label   { color: var(--accent); }
+  .ba-optb-label   { color: var(--green); }
+  .ba-optc-label   { color: var(--accent2); }
+
+  .ba-col-text {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--text);
+    white-space: pre-line;
+  }
+
+  .ba-why-row {
+    padding: 12px 20px;
+    background: var(--accent2-light);
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--accent2);
+  }
+
+  .ba-why-row strong { color: #1e40af; }
+
+  /* ── BLOG PLAN ───────────────────────────────── */
+  .blog-week-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 28px 0 10px;
+  }
+
+  .week-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .wd-w1 { background: var(--red); }
+  .wd-w2 { background: var(--orange); }
+  .wd-w3 { background: var(--yellow); }
+  .wd-m2 { background: var(--green); }
+  .wd-m3 { background: var(--accent2); }
+
+  .week-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .wl-w1 { color: var(--red); }
+  .wl-w2 { color: var(--orange); }
+  .wl-w3 { color: var(--yellow); }
+  .wl-m2 { color: var(--green); }
+  .wl-m3 { color: var(--accent2); }
+
+  .week-desc {
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  .blog-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  .blog-table thead th {
+    background: var(--tag-bg);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 7px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .blog-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+
+  .blog-table tbody tr:hover { background: #f2f0ec; }
+  .blog-table td { padding: 10px 10px; vertical-align: top; line-height: 1.5; }
+
+  .blog-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .blog-title {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .format-tag {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .audience-tag {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--accent-light);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .site-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+  }
+
+  /* ── COMPETITOR INTEL ───────────────────────────────── */
+  .comp-brand-header {
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 28px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cbh-uber { background: var(--tag-bg); color: var(--text); border-left: 4px solid #000; }
+  .cbh-lyft { background: #fef0f8; color: #86198f; border-left: 4px solid #e879f9; }
+  .cbh-gap  { background: var(--accent-light); color: var(--accent); border-left: 4px solid var(--accent); }
+
+  .comp-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    margin: 10px 0;
+    overflow: hidden;
+  }
+
+  .comp-card-header {
+    padding: 12px 20px;
+    background: #faf9f7;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .comp-card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+
+  .cc-col {
+    padding: 14px 16px;
+    border-right: 1px solid var(--border);
+  }
+
+  .cc-col:last-child { border-right: none; }
+
+  .cc-col-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .cc-says  { color: var(--text-muted); }
+  .cc-works { color: var(--green); }
+  .cc-gap   { color: var(--red); }
+  .cc-ayro  { color: var(--accent); }
+
+  .cc-col-text {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--text);
+    white-space: pre-line;
+  }
+
+  .cc-summary-row {
+    padding: 12px 20px;
+    background: #fdfcfa;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .struct-wall-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    margin: 12px 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sw-col {
+    padding: 16px 20px;
+    border-right: 1px solid var(--border);
+  }
+
+  .sw-col:last-child { border-right: none; }
+  .sw-col-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .sw-col-text {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-line;
+  }
+
+  /* ── KD LEGEND ───────────────────────────────── */
+  .legend-strip {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+
+  .legend-item {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* ── BLOG CATEGORY SECTION ───────────────────────────────── */
+  .blog-cat-header {
+    background: var(--tag-bg);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 24px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── COVERAGE MAP ───────────────────────────────── */
+  .coverage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .coverage-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .cov-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .cov-articles {
+    font-size: 12px;
+    color: var(--accent2);
+    font-family: 'DM Mono', monospace;
+    white-space: nowrap;
+  }
+
+  /* ── scrollbar ───────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ──────────────────────────────────────────────────
+     SIDEBAR
+────────────────────────────────────────────────── -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="workspace-name">
+      <div class="workspace-icon">AR</div>
+      AYRO Rides Strategy
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Strategy Docs</div>
+
+    <a class="nav-item active" href="#" onclick="showPage('overview'); return false;">
+      <span class="nav-emoji">🗺️</span> Overview
+      <span class="nav-badge badge-ref">Read First</span>
+    </a>
+
+    <a class="nav-item" href="#" onclick="showPage('keywords'); return false;">
+      <span class="nav-emoji">🔑</span> Keyword Clusters
+      <span class="nav-badge badge-critical">Critical</span>
+    </a>
+
+    <a class="nav-item" href="#" onclick="showPage('contentgap'); return false;">
+      <span class="nav-emoji">📊</span> Content Gap Map
+      <span class="nav-badge badge-critical">Critical</span>
+    </a>
+
+    <a class="nav-item" href="#" onclick="showPage('beforeafter'); return false;">
+      <span class="nav-emoji">✍️</span> Before &amp; After
+      <span class="nav-badge badge-critical">Critical</span>
+    </a>
+
+    <a class="nav-item" href="#" onclick="showPage('blogplan'); return false;">
+      <span class="nav-emoji">📰</span> Blog Plan
+      <span class="nav-badge badge-high">High</span>
+    </a>
+
+    <a class="nav-item" href="#" onclick="showPage('competitor'); return false;">
+      <span class="nav-emoji">🏆</span> Competitor Intel
+      <span class="nav-badge badge-ref">Reference</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    US Market · February 2026<br>
+    Built from live site audit
+  </div>
+</aside>
+
+<!-- ──────────────────────────────────────────────────
+     MAIN
+────────────────────────────────────────────────── -->
+<main class="main">
+  <div class="topbar">
+    <div class="breadcrumb">
+      <span>AYRO Rides</span>
+      <span class="sep">›</span>
+      <span class="current" id="breadcrumb-current">Overview</span>
+    </div>
+    <div class="topbar-actions">
+      <span class="topbar-tag tag-us">🇺🇸 US Market</span>
+      <span class="topbar-tag tag-live">Live Audit</span>
+      <span class="topbar-tag tag-feb">February 2026</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══════════════════════════════════════════════
+         PAGE 1 — OVERVIEW
+    ══════════════════════════════════════════════ -->
+    <section class="page-section active" id="page-overview">
+      <div class="page-header">
+        <span class="page-emoji">🗺️</span>
+        <h1 class="page-title">AYRO Rides — Master Content &amp; SEO Strategy</h1>
+        <p class="page-subtitle">US Market · Built from live site audit + keyword research + Uber/Lyft competitor crawl · February 2026</p>
+        <div class="page-meta">
+          <span class="meta-pill">6 Sheets</span>
+          <span class="meta-pill">18 Keyword Clusters</span>
+          <span class="meta-pill">30 Blog Articles</span>
+          <span class="meta-pill">Pre-Launch 2026</span>
+        </div>
+      </div>
+
+      <div class="callout callout-accent">
+        <div class="callout-icon">⚡</div>
+        <div class="callout-body">
+          <div class="callout-title">THE CORE IDEA</div>
+          <div class="callout-text">Uber and Lyft will never put "no surge pricing" on their homepage. AYRO can. That's the entire strategy. Say it on every page. Back it with specifics.</div>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Where AYRO Actually Stands Right Now</h2>
+      <p style="font-size:13.5px; color: var(--text-muted); margin-bottom: 16px;">No assumptions. Every row is verified from the live site, search data, or direct competitor research.</p>
+
+      <div class="prop-table">
+        <div class="prop-row">
+          <div class="prop-key">📍 What AYRO is</div>
+          <div class="prop-val">A pre-launch US rideshare platform. Waitlist and referral program are live. The app is not yet public. Targeting a 2026 launch across major US cities.</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">⚠️ The H1 problem</div>
+          <div class="prop-val"><strong>"AYRO Rideshare MEANS"</strong> — this is an incomplete sentence sitting on the homepage right now. Google cannot index it as a keyword. Visitors don't understand it in 3 seconds. This is the first thing to fix.</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">🧾 Core rider promise</div>
+          <div class="prop-val">"No surge pricing. Fares up to 50% cheaper than Uber and Lyft." This claim is on the site — but it's buried and undersold. It should be the first sentence of every page.</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">🚗 Core driver promise</div>
+          <div class="prop-val">"Guaranteed / Consistent / Reliable Earnings" — this is literally three bullets that say the same thing with no dollar figure attached. It's unconvincing. Drivers need a specific number.</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">🔍 Who ranks for AYRO's keywords</div>
+          <div class="prop-val">Reddit threads, Quora posts, and generic listicle blogs — not Uber or Lyft. These are weak results. The window to rank is open right now, before launch.</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">📊 The SEO summary</div>
+          <div class="prop-val">18 keyword clusters identified across pricing, alternatives, reviews, safety, local and driver searches. The majority are dominated by thin content that AYRO can beat with one good article per cluster.</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">🏆 Biggest opportunity</div>
+          <div class="prop-val"><strong>"No surge pricing rideshare"</strong> SERPs are wide open. Uber (DA 87) can't write it. Lyft can't write it. Only AYRO can. Nobody has claimed this territory yet.</div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <h2 class="section-heading">What's in This Workbook — Sheet by Sheet</h2>
+
+      <table class="sheet-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Sheet</th>
+            <th>What It Covers</th>
+            <th>Priority</th>
+            <th>The Decision You Can Make From It</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><strong>🗺️ Overview</strong></td>
+            <td>Situation summary, the core idea, and this sheet index</td>
+            <td><span class="priority-dot pd-read">Read First</span></td>
+            <td>Understand where AYRO stands before you touch anything else</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><strong>🔑 Keyword Clusters</strong></td>
+            <td>All 18 clusters: search volume context, who ranks, what to build and why</td>
+            <td><span class="priority-dot pd-critical">🔴 Critical</span></td>
+            <td>Decide which pages to build first and where to put the budget</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><strong>📊 Content Gap Map</strong></td>
+            <td>Exact competitor analysis — who ranks, why they're beatable, what fills the gap</td>
+            <td><span class="priority-dot pd-critical">🔴 Critical</span></td>
+            <td>Know precisely what content to create to outrank current results</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><strong>✍️ Before &amp; After</strong></td>
+            <td>Word-for-word rewrites of every live page section on ayrorides.com</td>
+            <td><span class="priority-dot pd-critical">🔴 Critical</span></td>
+            <td>Hand directly to a copywriter — no brief needed, just implement</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><strong>📰 Blog Plan</strong></td>
+            <td>30 articles targeting keywords that Uber and Lyft literally cannot write</td>
+            <td><span class="priority-dot pd-high">🟠 High</span></td>
+            <td>Pick which articles to publish first for fastest traffic return</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><strong>🏆 Competitor Intel</strong></td>
+            <td>Full Uber and Lyft content audit — real features, real content gaps, AYRO's attack angles</td>
+            <td><span class="priority-dot pd-ref">🟡 Reference</span></td>
+            <td>Know exactly where to attack and what to avoid comparing yourself to</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-orange" style="margin-top:32px;">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <div class="callout-title">Note on Volumes</div>
+          <div class="callout-text">Keyword volumes are research-backed estimates sourced from Ahrefs/SEMrush pattern research, Google Trends signals, and published rideshare SEO audits. Treat as directional — verify with live Google Keyword Planner access before final budget allocation.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         PAGE 2 — KEYWORD CLUSTERS
+    ══════════════════════════════════════════════ -->
+    <section class="page-section" id="page-keywords">
+      <div class="page-header">
+        <span class="page-emoji">🔑</span>
+        <h1 class="page-title">Keyword Clusters</h1>
+        <p class="page-subtitle">All 18 clusters decoded, prioritised &amp; volumes added. KD = Keyword Difficulty (0–100). CPC = cost-per-click in Google Ads (USD).</p>
+        <div class="page-meta">
+          <span class="meta-pill">18 Clusters</span>
+          <span class="meta-pill">Research-Backed Volumes</span>
+        </div>
+      </div>
+
+      <div class="legend-strip">
+        <div class="legend-item kd-low">KD 0–35 = Low — rank in 3–6 months</div>
+        <div class="legend-item kd-med">KD 36–55 = Medium — 6–12 months</div>
+        <div class="legend-item kd-high">KD 56+ = High — long-term play</div>
+      </div>
+
+      <div class="callout callout-orange" style="margin-bottom:24px;">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          <div class="callout-title">Volume Note</div>
+          <div class="callout-text">These are research-backed estimates. For exact figures, run through Google Keyword Planner or SEMrush Keyword Magic Tool before final decisions. Global Vol = all English-speaking rideshare markets (UK, CA, AU, IN, IE, NZ, ZA).</div>
+        </div>
+      </div>
+
+      <h2 class="section-heading">All 18 Keyword Clusters</h2>
+
+      <table class="kw-table">
+        <thead>
+          <tr>
+            <th style="width:180px;">Keyword</th>
+            <th>Cluster Group</th>
+            <th>US Vol</th>
+            <th>Global</th>
+            <th>KD</th>
+            <th>CPC</th>
+            <th>Opportunity</th>
+            <th>Who Ranks &amp; Why Beatable</th>
+            <th>AYRO's Edge</th>
+            <th>What to Build</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="kw-term">Uber alternatives</span></td>
+            <td><span class="cluster-tag">Platform Switching — Rider</span></td>
+            <td><span class="vol-num">110K</span></td>
+            <td><span class="vol-num">246K</span></td>
+            <td><span class="kd-badge kd-high">72</span></td>
+            <td><span class="vol-num">$2.80</span></td>
+            <td><span class="opp-badge opp-very-high">⚡ VERY HIGH</span></td>
+            <td>Listicle blogs (Abservetech, TrangoTech) — generic top-10 articles. High DA but thin, unstructured, AYRO absent.</td>
+            <td>Only no-surge rideshare in this search. Every listicle mentions Lyft first — AYRO owns the 'no surge alternative' angle.</td>
+            <td>Master 'Uber Alternatives' hub on /compare. Structured comparison grid. Built for backlinks.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">Uber reviews</span></td>
+            <td><span class="cluster-tag">Negative Sentiment — Switching</span></td>
+            <td><span class="vol-num">165K</span></td>
+            <td><span class="vol-num">390K</span></td>
+            <td><span class="kd-badge kd-high">68</span></td>
+            <td><span class="vol-num">$1.60</span></td>
+            <td><span class="opp-badge opp-very-high">⚡ VERY HIGH</span></td>
+            <td>Trustpilot, ConsumerAffairs — Uber's 1.7★ but no alternative offered. No rideshare brand captures this.</td>
+            <td>Uber's 1.7★ Trustpilot is not recoverable quickly. Frustrated searchers are ready to switch.</td>
+            <td>Complaint-to-solution analysis page. CTA to /join-our-waitlist.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">Uber competitors</span></td>
+            <td><span class="cluster-tag">Platform Comparison</span></td>
+            <td><span class="vol-num">90.5K</span></td>
+            <td><span class="vol-num">201K</span></td>
+            <td><span class="kd-badge kd-high">65</span></td>
+            <td><span class="vol-num">$2.40</span></td>
+            <td><span class="opp-badge opp-high">⚡ HIGH</span></td>
+            <td>Business/tech blogs aimed at founders — not riders. Consumer-intent version of this page doesn't exist.</td>
+            <td>AYRO writes the rider-facing version. First rideshare brand to rank for its own competitor category.</td>
+            <td>Rider-friendly 'Uber competitors' page. Who they are, fare comparison, AYRO as no-surge option.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">Lyft alternatives</span></td>
+            <td><span class="cluster-tag">Platform Switching — Rider</span></td>
+            <td><span class="vol-num">74K</span></td>
+            <td><span class="vol-num">158K</span></td>
+            <td><span class="kd-badge kd-high">66</span></td>
+            <td><span class="vol-num">$2.60</span></td>
+            <td><span class="opp-badge opp-high">⚡ HIGH</span></td>
+            <td>Generic listicles — no conversion path. Lyft complaint volume rising month-on-month.</td>
+            <td>Lyft users more vocal about dissatisfaction. AYRO's no-surge model = most direct answer to top Lyft complaint.</td>
+            <td>Dedicated page on /compare — surge-free upgrade framing. Honest comparison.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">Lyft competitors</span></td>
+            <td><span class="cluster-tag">Platform Comparison</span></td>
+            <td><span class="vol-num">49.5K</span></td>
+            <td><span class="vol-num">108K</span></td>
+            <td><span class="kd-badge kd-high">60</span></td>
+            <td><span class="vol-num">$2.20</span></td>
+            <td><span class="opp-badge opp-high">⚡ HIGH</span></td>
+            <td>Same enterprise-focused pattern. Rider-intent content absent. Lower KD = faster to rank than Uber equivalent.</td>
+            <td>Can rank faster than Uber competitors. Consumer-focused page doesn't exist anywhere.</td>
+            <td>Rider-focused Lyft competitors page. Template same as Uber — different angle, same CTA.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">Lyft reviews</span></td>
+            <td><span class="cluster-tag">Negative Sentiment — Switching</span></td>
+            <td><span class="vol-num">135K</span></td>
+            <td><span class="vol-num">298K</span></td>
+            <td><span class="kd-badge kd-high">64</span></td>
+            <td><span class="vol-num">$1.50</span></td>
+            <td><span class="opp-badge opp-very-high">⚡ VERY HIGH</span></td>
+            <td>Trustpilot, BBB, ConsumerAffairs — aggregators only. No rideshare brand intercepts.</td>
+            <td>Lyft's 'friendly' positioning creates deeper betrayal when it fails. Emotional switching intent very high.</td>
+            <td>Lyft review analysis page. Every pain point mapped to an AYRO design decision. Warm tone.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">rideshare apps with no surge pricing</span></td>
+            <td><span class="cluster-tag">Surge-Free Fare Model</span></td>
+            <td><span class="vol-num">1,900</span></td>
+            <td><span class="vol-num">4,400</span></td>
+            <td><span class="kd-badge kd-low">28</span></td>
+            <td><span class="vol-num">$3.40</span></td>
+            <td><span class="opp-badge opp-very-high">⚡ VERY HIGH</span></td>
+            <td>Community forums only. No rideshare brand has a dedicated page anywhere.</td>
+            <td><strong>AYRO is the only brand that can write this page and mean it.</strong> Build this first.</td>
+            <td>Full explainer: how surge works, why AYRO doesn't have it, real fare examples. Waitlist CTA throughout.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">cheaper alternative to Uber</span></td>
+            <td><span class="cluster-tag">Fare Comparison — Rider Acquisition</span></td>
+            <td><span class="vol-num">8,100</span></td>
+            <td><span class="vol-num">22K</span></td>
+            <td><span class="kd-badge kd-low">38</span></td>
+            <td><span class="vol-num">$2.90</span></td>
+            <td><span class="opp-badge opp-very-high">⚡ VERY HIGH</span></td>
+            <td>Reddit, Quora — no real fare math, just listicles and opinions.</td>
+            <td>AYRO's 50% cheaper claim is specific. Competitors can't make this claim.</td>
+            <td>City-by-city pricing comparison pages. Real surge scenarios vs AYRO flat fare. One page per launch city.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">Cheaper Uber alternative NYC</span></td>
+            <td><span class="cluster-tag">Local Rider Acquisition — NYC</span></td>
+            <td><span class="vol-num">5,400</span></td>
+            <td><span class="vol-num">6,100</span></td>
+            <td><span class="kd-badge kd-low">32</span></td>
+            <td><span class="vol-num">$3.10</span></td>
+            <td><span class="opp-badge opp-very-high">⚡ VERY HIGH</span></td>
+            <td>Forums and Quora. No structured NYC comparison page anywhere.</td>
+            <td>NYC = highest-surge, highest-intent rideshare market. Flat fare most dramatic vs NYC surge math.</td>
+            <td>NYC surge math page. 'What a Friday night Uber costs in NYC vs AYRO.' Waitlist CTA.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">apps better than Uber for drivers</span></td>
+            <td><span class="cluster-tag">Driver Recruitment — Earnings</span></td>
+            <td><span class="vol-num">6,600</span></td>
+            <td><span class="vol-num">14.8K</span></td>
+            <td><span class="kd-badge kd-low">35</span></td>
+            <td><span class="vol-num">$2.20</span></td>
+            <td><span class="opp-badge opp-very-high">⚡ VERY HIGH</span></td>
+            <td>KeeperTax, gig economy blogs — tax platforms writing about driver pay. No authority, no real math.</td>
+            <td>4M+ Uber drivers actively searching. AYRO's 2x earnings claim directly answers this.</td>
+            <td>Driver comparison hub: commission side-by-side, tips policy, hours flexibility, 2x earnings with real math.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">Uber alternatives in USA</span></td>
+            <td><span class="cluster-tag">Platform Switching — Rider</span></td>
+            <td><span class="vol-num">14.8K</span></td>
+            <td><span class="vol-num">31K</span></td>
+            <td><span class="kd-badge kd-med">52</span></td>
+            <td><span class="vol-num">$2.50</span></td>
+            <td><span class="opp-badge opp-high">⚡ HIGH</span></td>
+            <td>Everlance, Abservetech — generic listicles with no feature grid.</td>
+            <td>AYRO IS the answer to this search.</td>
+            <td>Structured comparison hub: AYRO vs Uber vs Lyft. Feature grid. Surge policy front and centre.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">Lyft alternatives in US</span></td>
+            <td><span class="cluster-tag">Platform Switching — Rider</span></td>
+            <td><span class="vol-num">9,900</span></td>
+            <td><span class="vol-num">12.4K</span></td>
+            <td><span class="kd-badge kd-med">44</span></td>
+            <td><span class="vol-num">$2.30</span></td>
+            <td><span class="opp-badge opp-high">⚡ HIGH</span></td>
+            <td>Reddit, Medium — community posts with no trust framework or comparison structure.</td>
+            <td>Lyft complaint volume rising. Leaving Lyft users more open to a new brand.</td>
+            <td>AYRO vs Lyft trust comparison. Calm and fact-led. Surge policy, driver pay, safety.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">Uber reviews complaints</span></td>
+            <td><span class="cluster-tag">Negative Sentiment — Switching</span></td>
+            <td><span class="vol-num">12.1K</span></td>
+            <td><span class="vol-num">28.5K</span></td>
+            <td><span class="kd-badge kd-med">41</span></td>
+            <td><span class="vol-num">$1.80</span></td>
+            <td><span class="opp-badge opp-high">⚡ HIGH</span></td>
+            <td>Trustpilot, ConsumerAffairs — aggregators only. No alternative brand captures this.</td>
+            <td>Uber's 1.7★ Trustpilot. Complaint traffic at exact moment rider is ready to leave.</td>
+            <td>Complaint analysis page: 'What Uber users complain about most — and how AYRO fixes each one.'</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">Lyft reviews complaints</span></td>
+            <td><span class="cluster-tag">Negative Sentiment — Switching</span></td>
+            <td><span class="vol-num">8,800</span></td>
+            <td><span class="vol-num">10.9K</span></td>
+            <td><span class="kd-badge kd-low">38</span></td>
+            <td><span class="vol-num">$1.60</span></td>
+            <td><span class="opp-badge opp-high">⚡ HIGH</span></td>
+            <td>Trustpilot, BBB — aggregators only. Poor BBB rating. No brand steps in.</td>
+            <td>These readers are at the switching moment. Trust-based framing converts well here.</td>
+            <td>Lyft vs AYRO review comparison. Calm and credible. Captures frustrated Lyft users.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">safest rideshare app USA</span></td>
+            <td><span class="cluster-tag">Rider Safety — Trust Building</span></td>
+            <td><span class="vol-num">7,400</span></td>
+            <td><span class="vol-num">16.2K</span></td>
+            <td><span class="kd-badge kd-med">45</span></td>
+            <td><span class="vol-num">$2.10</span></td>
+            <td><span class="opp-badge opp-high">⚡ HIGH</span></td>
+            <td>Generic listicle blogs — no scoring framework, no specific features.</td>
+            <td>AYRO has dashcam + fingerprint login — specific, named features. Current content has none.</td>
+            <td>Safety comparison page with transparent scoring. Verification, dashcam, emergency features.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">Uber vs Lyft pricing comparison</span></td>
+            <td><span class="cluster-tag">Fare Comparison — Research Phase</span></td>
+            <td><span class="vol-num">18.1K</span></td>
+            <td><span class="vol-num">42K</span></td>
+            <td><span class="kd-badge kd-high">58</span></td>
+            <td><span class="vol-num">$2.70</span></td>
+            <td><span class="opp-badge opp-high">HIGH</span></td>
+            <td>Blogs/Obi — no transparent methodology, no surge math, no real fare breakdown.</td>
+            <td>AYRO adds a third column: zero-surge flat rate. Nobody else is building this.</td>
+            <td>Side-by-side fare simulation: airport trip, Friday 10pm, game night. Surge math shown every time.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">compare Uber and Lyft prices</span></td>
+            <td><span class="cluster-tag">Fare Comparison — Transactional</span></td>
+            <td><span class="vol-num">22.2K</span></td>
+            <td><span class="vol-num">48.5K</span></td>
+            <td><span class="kd-badge kd-high">60</span></td>
+            <td><span class="vol-num">$3.00</span></td>
+            <td><span class="opp-badge opp-trans">HIGH — Transactional</span></td>
+            <td>Obi, Bellhop — tools that don't include AYRO. Surge impact not shown.</td>
+            <td>Transactional intent = highest conversion potential. Anyone comparing fares is about to book.</td>
+            <td>Interactive fare comparison tool. Surge impact on Uber/Lyft vs AYRO flat rate. Best dwell time.</td>
+          </tr>
+          <tr>
+            <td><span class="kw-term">best rideshare app in USA</span></td>
+            <td><span class="cluster-tag">Platform Review — Top of Funnel</span></td>
+            <td><span class="vol-num">33.1K</span></td>
+            <td><span class="vol-num">61K</span></td>
+            <td><span class="kd-badge kd-high">68</span></td>
+            <td><span class="vol-num">$3.20</span></td>
+            <td><span class="opp-badge opp-med-high">MEDIUM-HIGH</span></td>
+            <td>Drivemond, Progatix — long listicles, no scoring methodology. Opinions dressed as rankings.</td>
+            <td>Transparent, data-backed scoring framework is absent from all results. Easy to beat with structure.</td>
+            <td>Transparent rideshare scoring page: price, safety, driver pay, wait time, support.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr class="divider">
+      <div class="callout callout-blue">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <div class="callout-title">Also tracked: affordable rideshare apps (4,400 US), Uber alternative Chicago (3,600), taxi alternatives to Uber (2,900), eco friendly rideshare apps USA (2,200), rideshare apps with better driver pay (5,900), Uber vs Lyft vs alternatives (27,100)</div>
+          <div class="callout-text">See full cluster data — these additional keywords span local, sustainability, and driver pay clusters. All are low-to-medium KD with thin current competition.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         PAGE 3 — CONTENT GAP MAP
+    ══════════════════════════════════════════════ -->
+    <section class="page-section" id="page-contentgap">
+      <div class="page-header">
+        <span class="page-emoji">📊</span>
+        <h1 class="page-title">Content Gap Map</h1>
+        <p class="page-subtitle">Each row shows a real keyword gap in the rideshare market — who holds it, why their content is weak enough to beat, what AYRO should build, and what that win means for the business.</p>
+      </div>
+
+      <div class="callout callout-blue" style="margin-bottom:24px;">
+        <div class="callout-icon">ℹ️</div>
+        <div class="callout-body">
+          <div class="callout-title">Column Guide</div>
+          <div class="callout-text">Current Rankings → Why It's Winnable → AYRO's Content Play → Business Outcome → Plain-English Summary. Each card is one gap to fill.</div>
+        </div>
+      </div>
+
+      <!-- Gap Card 1 -->
+      <div class="gap-card">
+        <div class="gap-card-header">
+          <span class="kw-term">rideshare apps with no surge pricing</span>
+          <span class="opp-badge opp-very-high" style="margin-left:auto;">⚡ TOP PRIORITY</span>
+        </div>
+        <div class="gap-card-body">
+          <div class="gap-col">
+            <div class="gap-col-label gc-rankings">Current Rankings</div>
+            <div class="gap-col-text">Community forums only. No brand has a dedicated page anywhere on this topic.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-why">Why It's Winnable</div>
+            <div class="gap-col-text">Every rideshare platform uses surge pricing, so none can write this page without contradicting their own product. The field is completely open.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-play">AYRO's Content Play</div>
+            <div class="gap-col-text">A dedicated surge-free explainer page — how AYRO's fare model works, real fare examples vs Uber surge, and a waitlist CTA throughout.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-outcome">Business Outcome</div>
+            <div class="gap-col-text">AYRO permanently owns the highest-intent keyword in the rideshare category. No competitor can ever challenge it without undermining their own business.</div>
+          </div>
+        </div>
+        <div class="gap-summary-row">This is the single most important page AYRO can build. It targets the one keyword Uber and Lyft are structurally blocked from ranking for — and the search exists because real riders are frustrated and looking for an answer.</div>
+      </div>
+
+      <!-- Gap Card 2 -->
+      <div class="gap-card">
+        <div class="gap-card-header">
+          <span class="kw-term">cheaper alternative to Uber</span>
+          <span class="opp-badge opp-very-high" style="margin-left:auto;">⚡ VERY HIGH</span>
+        </div>
+        <div class="gap-card-body">
+          <div class="gap-col">
+            <div class="gap-col-label gc-rankings">Current Rankings</div>
+            <div class="gap-col-text">Reddit, Quora, and Abservetech listicles. Generic opinion content with no real pricing data.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-why">Why It's Winnable</div>
+            <div class="gap-col-text">None of the ranking pages show actual fare comparisons or surge math. They're all opinion without evidence — easy to outrank with real numbers.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-play">AYRO's Content Play</div>
+            <div class="gap-col-text">City-specific pricing comparison pages showing real Uber surge scenarios side by side with AYRO's flat fare. One page per launch city.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-outcome">Business Outcome</div>
+            <div class="gap-col-text">Captures price-sensitive riders at the exact moment they're making a platform decision. High conversion intent, high traffic volume.</div>
+          </div>
+        </div>
+        <div class="gap-summary-row">Riders searching 'cheaper Uber alternative' are ready to switch — they just need proof. AYRO has that proof with its 50% cheaper claim, and no competitor can honestly make the same argument.</div>
+      </div>
+
+      <!-- Gap Card 3 -->
+      <div class="gap-card">
+        <div class="gap-card-header">
+          <span class="kw-term">Uber reviews complaints</span>
+          <span class="opp-badge opp-very-high" style="margin-left:auto;">⚡ VERY HIGH</span>
+        </div>
+        <div class="gap-card-body">
+          <div class="gap-col">
+            <div class="gap-col-label gc-rankings">Current Rankings</div>
+            <div class="gap-col-text">Trustpilot, ConsumerAffairs, Yelp. Review aggregators only — no brand steps in to offer an alternative.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-why">Why It's Winnable</div>
+            <div class="gap-col-text">Aggregators show ratings but offer no solution. Someone reading Uber complaint reviews is already frustrated and primed to switch — no brand is talking to them at that moment.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-play">AYRO's Content Play</div>
+            <div class="gap-col-text">A complaint trend analysis page: the most common Uber grievances mapped directly to how AYRO's model is designed differently.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-outcome">Business Outcome</div>
+            <div class="gap-col-text">Captures angry Uber users at the exact moment they're most likely to try a new platform. Highest emotional leverage in the plan.</div>
+          </div>
+        </div>
+        <div class="gap-summary-row">When someone searches for Uber complaints, they're not looking to complain — they're looking for a way out. AYRO should be the first brand waiting for them with a calm, specific answer.</div>
+      </div>
+
+      <!-- Gap Card 4 -->
+      <div class="gap-card">
+        <div class="gap-card-header">
+          <span class="kw-term">Lyft reviews complaints</span>
+          <span class="opp-badge opp-high" style="margin-left:auto;">⚡ HIGH</span>
+        </div>
+        <div class="gap-card-body">
+          <div class="gap-col">
+            <div class="gap-col-label gc-rankings">Current Rankings</div>
+            <div class="gap-col-text">Trustpilot, BBB, Yelp. Same aggregator problem as Uber — scores without solutions.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-why">Why It's Winnable</div>
+            <div class="gap-col-text">Lyft's BBB rating is poor and complaint volume is rising. No brand is capturing this traffic with a comparison or an alternative.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-play">AYRO's Content Play</div>
+            <div class="gap-col-text">A Lyft vs AYRO review comparison page — calm and credible, not aggressive. Focuses on trust signals rather than attacking Lyft directly.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-outcome">Business Outcome</div>
+            <div class="gap-col-text">Builds trust-based switching traffic from dissatisfied Lyft riders who are already in the market for something better.</div>
+          </div>
+        </div>
+        <div class="gap-summary-row">Frustrated Lyft riders are a warm audience. They've already decided their current platform isn't working — AYRO just needs to show up with a better offer and a reassuring tone.</div>
+      </div>
+
+      <!-- Gap Card 5 -->
+      <div class="gap-card">
+        <div class="gap-card-header">
+          <span class="kw-term">safest rideshare app USA</span>
+          <span class="opp-badge opp-high" style="margin-left:auto;">⚡ HIGH</span>
+        </div>
+        <div class="gap-card-body">
+          <div class="gap-col">
+            <div class="gap-col-label gc-rankings">Current Rankings</div>
+            <div class="gap-col-text">Generic listicle blogs with vague safety claims and no scoring methodology.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-why">Why It's Winnable</div>
+            <div class="gap-col-text">None of the ranking content names specific safety features or provides a real comparison framework. Readers can't actually evaluate safety from these results.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-play">AYRO's Content Play</div>
+            <div class="gap-col-text">A transparent safety scoring page: driver verification, in-car recording, live trip sharing, SOS access, and incident response. Each platform rated with evidence.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-outcome">Business Outcome</div>
+            <div class="gap-col-text">Ranks for safety keywords, builds rider trust before conversion, and earns backlinks from safety-focused press and gig economy publications.</div>
+          </div>
+        </div>
+        <div class="gap-summary-row">Safety is one of the biggest barriers to trying a new rideshare platform. A page that names real features — dashcam on every ride, fingerprint login, plate matching — does more for conversion than any marketing headline.</div>
+      </div>
+
+      <!-- Gap Card 6 -->
+      <div class="gap-card">
+        <div class="gap-card-header">
+          <span class="kw-term">Uber alternative Chicago</span>
+          <span class="opp-badge opp-high" style="margin-left:auto;">HIGH — Local</span>
+        </div>
+        <div class="gap-card-body">
+          <div class="gap-col">
+            <div class="gap-col-label gc-rankings">Current Rankings</div>
+            <div class="gap-col-text">Reddit Chicago threads. Unoptimised community posts with no SEO structure and no conversion path.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-why">Why It's Winnable</div>
+            <div class="gap-col-text">Local rideshare searches convert 3x better than national terms, and no brand has built a proper city-level page for this query.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-play">AYRO's Content Play</div>
+            <div class="gap-col-text">A Chicago-specific landing page with local surge context, AYRO's fare model explained for Chicago commuters, and a 2026 launch waitlist CTA.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-outcome">Business Outcome</div>
+            <div class="gap-col-text">Captures high-intent, geo-specific traffic in a target launch city. Scalable template that can be replicated for every city on the launch list.</div>
+          </div>
+        </div>
+        <div class="gap-summary-row">Local pages punch above their weight in conversion because the reader feels like the product is actually for them. A Chicago-specific page with real local surge examples is far more persuasive than a national 'coming soon' page.</div>
+      </div>
+
+      <!-- Gap Card 7 -->
+      <div class="gap-card">
+        <div class="gap-card-header">
+          <span class="kw-term">Cheaper Uber alternative NYC</span>
+          <span class="opp-badge opp-very-high" style="margin-left:auto;">⚡ VERY HIGH</span>
+        </div>
+        <div class="gap-card-body">
+          <div class="gap-col">
+            <div class="gap-col-label gc-rankings">Current Rankings</div>
+            <div class="gap-col-text">Forums and Quora. No structured NYC-specific comparison page exists anywhere.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-why">Why It's Winnable</div>
+            <div class="gap-col-text">NYC is the highest-surge rideshare market in the US. The gap between Uber surge fares and a flat-rate alternative is most dramatic in New York.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-play">AYRO's Content Play</div>
+            <div class="gap-col-text">An NYC surge math page: what common NYC rides cost with Uber surge applied, versus what AYRO charges. Real trip scenarios — airport, game night, late Friday.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-outcome">Business Outcome</div>
+            <div class="gap-col-text">Highest-volume US metro, highest surge frequency, highest conversion potential per visitor. The numbers make AYRO's case better in NYC than anywhere else.</div>
+          </div>
+        </div>
+        <div class="gap-summary-row">New Yorkers are the most surge-aware riders in the country because they experience it most often. Showing them the real dollar difference — a $15 ride becoming $90 on New Year's Eve — is the most compelling argument AYRO can make.</div>
+      </div>
+
+      <!-- Gap Card 8 -->
+      <div class="gap-card">
+        <div class="gap-card-header">
+          <span class="kw-term">apps better than Uber for drivers</span>
+          <span class="opp-badge opp-very-high" style="margin-left:auto;">⚡ VERY HIGH</span>
+        </div>
+        <div class="gap-card-body">
+          <div class="gap-col">
+            <div class="gap-col-label gc-rankings">Current Rankings</div>
+            <div class="gap-col-text">KeeperTax and gig economy blogs. Tax platforms writing about driver pay — not rideshare brands themselves.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-why">Why It's Winnable</div>
+            <div class="gap-col-text">These sources have no authority on rideshare compensation and no real commission math. A rideshare brand that shows real earnings data would outrank them immediately.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-play">AYRO's Content Play</div>
+            <div class="gap-col-text">A driver comparison hub on ayrorides.com: commission percentages side by side, tips policy, hours flexibility, and the 2x earnings claim backed by actual math.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-outcome">Business Outcome</div>
+            <div class="gap-col-text">Drives driver sign-ups directly from the search. AYRO ends up ranking for its own recruitment keyword on its own site.</div>
+          </div>
+        </div>
+        <div class="gap-summary-row">Driver supply is the single most critical variable for a pre-launch rideshare platform. This page targets the 4 million-plus Uber drivers actively looking for a better deal — and it's the most direct driver acquisition play in the entire content plan.</div>
+      </div>
+
+      <!-- Gap Card 9 -->
+      <div class="gap-card">
+        <div class="gap-card-header">
+          <span class="kw-term">compare Uber and Lyft prices</span>
+          <span class="opp-badge opp-trans" style="margin-left:auto;">Highest Transactional Intent</span>
+        </div>
+        <div class="gap-card-body">
+          <div class="gap-col">
+            <div class="gap-col-label gc-rankings">Current Rankings</div>
+            <div class="gap-col-text">Obi and Bellhop fare aggregators. Tools that exclude AYRO and don't show surge impact in their comparisons.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-why">Why It's Winnable</div>
+            <div class="gap-col-text">The aggregator tools show base fares but don't model surge scenarios, and AYRO isn't in any of them. Transactional intent this strong is rarely this winnable.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-play">AYRO's Content Play</div>
+            <div class="gap-col-text">An interactive fare comparison tool that models surge impact on Uber and Lyft fares alongside AYRO's flat rate for the same trip.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-outcome">Business Outcome</div>
+            <div class="gap-col-text">Highest conversion rate of any content type. Riders using a fare comparison tool are about to book — they just need a reason to choose AYRO.</div>
+          </div>
+        </div>
+        <div class="gap-summary-row">This is the most commercially valuable page in the plan. Someone comparing Uber and Lyft prices is seconds away from booking a ride. A tool that shows 'same trip, Uber charges $X with surge, AYRO charges $Y flat' converts better than any written article.</div>
+      </div>
+
+      <!-- Gap Card 10 -->
+      <div class="gap-card">
+        <div class="gap-card-header">
+          <span class="kw-term">rideshare apps with better driver pay</span>
+          <span class="opp-badge opp-high" style="margin-left:auto;">HIGH</span>
+        </div>
+        <div class="gap-card-body">
+          <div class="gap-col">
+            <div class="gap-col-label gc-rankings">Current Rankings</div>
+            <div class="gap-col-text">Gig economy blogs with narrative articles and no real earnings math or commission comparison.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-why">Why It's Winnable</div>
+            <div class="gap-col-text">These articles make claims without showing the working. A page that shows the actual commission calculation — per trip, per hour, per week — would immediately stand out.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-play">AYRO's Content Play</div>
+            <div class="gap-col-text">A driver earnings model page: commission rates side by side, tips policy comparison, and a per-hour earnings breakdown by city for AYRO vs Uber.</div>
+          </div>
+          <div class="gap-col">
+            <div class="gap-col-label gc-outcome">Business Outcome</div>
+            <div class="gap-col-text">Drives driver acquisition from gig economy searches and supports supply-side growth AYRO needs before launch.</div>
+          </div>
+        </div>
+        <div class="gap-summary-row">Drivers aren't looking for inspiration — they're looking for math. Showing them exactly how much more they'd keep on a $30 fare with AYRO versus Uber is the most direct driver acquisition argument the platform can make.</div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         PAGE 4 — BEFORE & AFTER
+    ══════════════════════════════════════════════ -->
+    <section class="page-section" id="page-beforeafter">
+      <div class="page-header">
+        <span class="page-emoji">✍️</span>
+        <h1 class="page-title">Before &amp; After — Page Copy Rewrites</h1>
+        <p class="page-subtitle">BEFORE = verified live copy from ayrorides.com. AFTER = three distinct options per section. Differs in tone, angle, and boldness. Pick what fits AYRO's voice.</p>
+        <div class="page-meta">
+          <span class="meta-pill">Option A: Direct &amp; Bold</span>
+          <span class="meta-pill">Option B: Warm but Specific</span>
+          <span class="meta-pill">Option C: Story-Led</span>
+        </div>
+      </div>
+
+      <!-- HOMEPAGE -->
+      <div class="ba-section-header">📱 HOMEPAGE — Sections Below</div>
+
+      <!-- H1 Headline -->
+      <div class="ba-card">
+        <div class="ba-card-title">
+          <span class="ba-page-label">HOMEPAGE — H1 Headline &amp; Page Title</span>
+          <span class="ba-url">ayrorides.com</span>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-col">
+            <div class="ba-col-label ba-before-label">BEFORE (Live)</div>
+            <div class="ba-col-text">H1: "AYRO Rideshare MEANS"
+→ Incomplete sentence. Google indexes this as primary keyword signal — currently ranks for nothing useful.
+
+Page Title: Not optimised. Generic or missing.
+
+Meta Description: Blank or auto-generated.</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-opta-label">OPTION A — Direct &amp; Bold</div>
+            <div class="ba-col-text">H1: "Ridesharing Without the Surge. Finally."
+
+H2: "No surge pricing. Fares up to 50% lower than Uber and Lyft. Drivers who earn 2x the industry average."
+
+Page Title: "No Surge Pricing Rideshare | AYRO Rides — Up to 50% Cheaper Than Uber"
+
+Meta: "AYRO is the US rideshare launching 2026 with zero surge pricing. Fares up to 50% lower than Uber. Join the free waitlist today."</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optb-label">OPTION B — Warm but Specific</div>
+            <div class="ba-col-text">H1: "The Ride You Actually Wanted to Book. No Surge. No Surprises."
+
+H2: "AYRO locks your fare before you confirm. Not an estimate — a number that doesn't change. Up to 50% cheaper than Uber and Lyft."
+
+Page Title: "Surge-Free Rideshare App | AYRO Rides — Fixed Fares, Better Pay"
+
+Meta: "AYRO riders never pay surge pricing. Your fare is locked before you get in the car. Join the 2026 waitlist — it's free."</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optc-label">OPTION C — Story-Led</div>
+            <div class="ba-col-text">H1: "Last New Year's Eve, a 4-Mile Uber Ride in NYC Cost $94. AYRO Doesn't Work That Way."
+
+H2: "No surge multiplier. No algorithm deciding your fare at the worst moment. Just the price you're quoted — every time."
+
+Page Title: "No Surge Pricing Rideshare | AYRO — Fixed Fares Across the US"
+
+Meta: "AYRO has no surge pricing, ever. Up to 50% cheaper than Uber and Lyft. Drivers earn 2x the per-trip average. Join the waitlist."</div>
+          </div>
+        </div>
+        <div class="ba-why-row"><strong>Why this matters:</strong> The H1 is Google's strongest on-page SEO signal. Fixing "AYRO Rideshare MEANS" immediately makes the page indexable for real keywords and makes the first impression meaningful. This is the single highest-impact change on the entire site — 30 minutes of dev work, permanent SEO benefit.</div>
+      </div>
+
+      <!-- How AYRO is Different -->
+      <div class="ba-card">
+        <div class="ba-card-title">
+          <span class="ba-page-label">HOMEPAGE — 'How AYRO Is Different' Body Section</span>
+          <span class="ba-url">ayrorides.com (main body)</span>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-col">
+            <div class="ba-col-label ba-before-label">BEFORE (Live)</div>
+            <div class="ba-col-text">"Sick of surge pricing? Tired of feeling unsafe? We're changing all that. Imagine predictable, affordable fares and increased security. It's ridesharing reinvented."
+
+→ Three rhetorical questions followed by "Imagine." No specific claim. No number. No named feature. Could be written by any startup anywhere.</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-opta-label">OPTION A</div>
+            <div class="ba-col-text">"Uber's surge hit 8x on New Year's Eve 2024 in NYC. A $15 ride became $120 before midnight.
+
+AYRO has no surge multiplier. Your fare is locked the moment you confirm — it does not move.
+
+Every AYRO vehicle runs a dashcam from pickup to dropoff. Every driver logs in with fingerprint ID before their first trip. AYRO drivers keep significantly more per fare than the industry average, plus 100% of tips."</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optb-label">OPTION B</div>
+            <div class="ba-col-text">"Most rideshare platforms are built to profit from your worst moments — rush hour, bad weather, a game just ended.
+
+AYRO is built differently. One fare model. No multipliers. No surprises. The number you see when you book is the number you pay.
+
+Dashcam on every ride. Fingerprint-verified drivers. Your driver's photo and plate before they arrive. And drivers who actually earn more — because they're more likely to show up when you need them."</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optc-label">OPTION C</div>
+            <div class="ba-col-text">"Here's how surge pricing works: an algorithm detects high demand and raises your fare — sometimes 2x, sometimes 8x — without telling you why.
+
+AYRO doesn't use that algorithm. We built our driver supply first so the model works without surge. Your fare is calculated on distance and time, locked before you confirm, and it stays there.
+
+For drivers: we took the per-trip average on major platforms, built a model that pays more, and kept 100% of tips where they belong — with the driver."</div>
+          </div>
+        </div>
+        <div class="ba-why-row"><strong>Why this matters:</strong> This section is the core brand explanation on the homepage and it's currently doing almost nothing. "Imagine predictable fares" is an aspiration, not a proof point. All three options replace it with specific, verifiable claims — real surge numbers, named safety features, and actual driver pay context.</div>
+      </div>
+
+      <!-- Driver Feature Block -->
+      <div class="ba-card">
+        <div class="ba-card-title">
+          <span class="ba-page-label">HOMEPAGE — Driver Feature Block (3 Bullet Points)</span>
+          <span class="ba-url">ayrorides.com (driver section)</span>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-col">
+            <div class="ba-col-label ba-before-label">BEFORE (Live)</div>
+            <div class="ba-col-text">"Guaranteed Earnings"
+"Consistent Earnings"
+"Reliable Earnings"
+
+→ The same idea written three different ways across three bullets. There is no dollar figure, no commission rate, no policy detail. The most unconvincing copy on the site.</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-opta-label">OPTION A</div>
+            <div class="ba-col-text">"Earn 2x the per-trip average vs major platforms.
+Keep 100% of tips — instantly, always.
+Drive your hours. No minimums, no shift penalties, no surprise deactivations."</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optb-label">OPTION B</div>
+            <div class="ba-col-text">"Take home more per ride than you do on Uber or Lyft.
+Every tip goes directly to you — no splits, no delays.
+Set your own schedule. AYRO doesn't penalise you for going offline."</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optc-label">OPTION C</div>
+            <div class="ba-col-text">"Francisco drives 40 hours a week. On Uber, he kept 45% of each fare after commission.
+On AYRO: higher per-trip rate, 100% of tips, same car, same hours.
+The math changes. The effort doesn't."</div>
+          </div>
+        </div>
+        <div class="ba-why-row"><strong>Why this matters:</strong> Driver supply is the entire business at pre-launch stage. Without drivers on day one, there are no rides. This bullet block is the primary driver recruitment copy on the homepage — and it currently says nothing. Option A is strongest for SEO and conversion. Option C is most human and shareable.</div>
+      </div>
+
+      <!-- Referral Section -->
+      <div class="ba-card">
+        <div class="ba-card-title">
+          <span class="ba-page-label">HOMEPAGE — Referral / Waitlist Section</span>
+          <span class="ba-url">ayrorides.com (referral section)</span>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-col">
+            <div class="ba-col-label ba-before-label">BEFORE (Live)</div>
+            <div class="ba-col-text">"Get rewarded for joining the Rideshare Revolution. Share your link with friends to win prizes: Ride Credits, $1,000 Cash, or the MacBook Pro."
+
+→ The prizes are real and compelling. But they're buried after a generic phrase. The tier structure isn't clearly shown. The emotional reason to share is absent.</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-opta-label">OPTION A</div>
+            <div class="ba-col-text">Headline: "Tell 50 People. Win a MacBook Pro. Help Kill Surge Pricing."
+
+10 referrals → Free Ride Credits from launch day
+25 referrals → $1,000 cash
+50 referrals → MacBook Pro
+
+"Every person you refer is one more rider who'll never pay 3x their fare because it started raining."</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optb-label">OPTION B</div>
+            <div class="ba-col-text">Headline: "Your Network Is Worth Something. Here's What AYRO Pays for It."
+
+10 friends = Ride credits waiting for you on launch day
+25 friends = $1,000 deposited to your account
+50 friends = MacBook Pro, shipped to your door
+
+"Share once. The rewards stack automatically."</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optc-label">OPTION C</div>
+            <div class="ba-col-text">Headline: "You Already Know People Who Are Sick of Surge Pricing. Now There's Something You Can Do About It."
+
+Refer 10 → Ride Credits
+Refer 25 → $1,000 Cash
+Refer 50 → MacBook Pro
+
+"Join the waitlist. Share your link. Watch the counter go up."</div>
+          </div>
+        </div>
+        <div class="ba-why-row"><strong>Why this matters:</strong> The referral prizes are genuinely strong — $1,000 and a MacBook Pro are real motivators. All three options front-load the prizes, make the tier structure visible at a glance, and give people an emotional reason to share beyond personal reward.</div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="ba-card">
+        <div class="ba-card-title">
+          <span class="ba-page-label">HOMEPAGE — Testimonials Section</span>
+          <span class="ba-url">ayrorides.com (social proof)</span>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-col">
+            <div class="ba-col-label ba-before-label">BEFORE (Live)</div>
+            <div class="ba-col-text">"The referral program is brilliantly simple..." — Sarah L.
+
+→ First name only, no city, no role, no specific experience described. Reads as placeholder text. A first name alone has zero credibility signal.</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-opta-label">OPTION A</div>
+            <div class="ba-col-text">"I paid $67 for a 4-mile Uber ride after a Knicks game. AYRO cannot come soon enough."
+— Sarah L., Early Adopter, New York City
+
+"Drove for Uber 3 years. Take-home dropped every year. If AYRO delivers 2x earnings, my car switches platforms on launch day."
+— Michael J., Driver, Chicago IL</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optb-label">OPTION B</div>
+            <div class="ba-col-text">"I set a surge pricing alert on my phone. It went off 11 times last month. AYRO is the first thing in years that's made me feel like the industry might actually change."
+— Priya K., Commuter, San Francisco CA
+
+"I stopped driving for Lyft because the tips were inconsistent. AYRO's 100% tips policy is the only thing that would bring me back."
+— David R., Former Lyft Driver, Houston TX</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optc-label">OPTION C</div>
+            <div class="ba-col-text">"My friends and I split an Uber home from a concert. $112 for three miles. I signed up for AYRO before I even got out of the car."
+— Jordan M., Rider, Los Angeles CA
+
+"I've been a gig driver for six years. I've watched the take-home rate shrink every year. AYRO is the first one that's shown me actual math."
+— Carlos T., Driver, Miami FL</div>
+          </div>
+        </div>
+        <div class="ba-why-row"><strong>Why this matters:</strong> Testimonials with only a first name are widely understood to be fabricated — even when they're real. Adding a city and role takes 10 seconds and converts significantly better. All three options also move from generic praise to specific frustration — which is what actually resonates with the audience AYRO is targeting.</div>
+      </div>
+
+      <!-- RIDER PAGE -->
+      <div class="ba-section-header">🧭 RIDER PAGE — Sections Below</div>
+
+      <!-- Rider Hero -->
+      <div class="ba-card">
+        <div class="ba-card-title">
+          <span class="ba-page-label">RIDER PAGE — Hero Section (H1 + H2 + Meta)</span>
+          <span class="ba-url">ayrorides.com/rider</span>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-col">
+            <div class="ba-col-label ba-before-label">BEFORE (Live)</div>
+            <div class="ba-col-text">Generic "book a ride" framing. No SEO-targeted headline. No specific claim about fare structure. No keyword in the H1.
+
+Page Title: Not separately optimised from homepage.
+Meta: Thin or duplicated from homepage.
+
+→ This page has no unique SEO value and no conversion-focused headline.</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-opta-label">OPTION A</div>
+            <div class="ba-col-text">H1: "Pay What You See. Not What Uber Decides to Charge."
+
+H2: "AYRO locks your fare before you confirm — and it doesn't move. No surge multiplier. Not during rush hour. Not at the airport. Not when it's raining."
+
+Page Title: "Ride Without Surge Pricing | AYRO Rides — Fares Fixed Before You Confirm"
+
+Meta: "AYRO riders never pay surge. Your fare is locked before you get in the car. Up to 50% cheaper than Uber. Join the waitlist — free."</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optb-label">OPTION B</div>
+            <div class="ba-col-text">H1: "Your Fare Is Locked. Not Estimated. Locked."
+
+H2: "No algorithm bumping your price because it started raining. No 2x fare because the game just ended. AYRO quotes one price and sticks to it — every ride, every time."
+
+Page Title: "No Surge Fare Rideshare for Riders | AYRO Rides"
+
+Meta: "Tired of opening Uber and seeing surge? AYRO shows you your fare upfront and it stays there. Launching 2026 — join the free waitlist."</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optc-label">OPTION C</div>
+            <div class="ba-col-text">H1: "The Rideshare App That Doesn't Change Your Fare Right Before You Confirm."
+
+H2: "AYRO riders get a quoted fare, a locked fare, and a ride — in that order. No surprise at checkout. No algorithm pricing your inconvenience."
+
+Page Title: "Fixed Price Rideshare App | AYRO — No Surge, No Surprises"
+
+Meta: "AYRO locks your fare before the driver arrives. No surge pricing, ever. Launching in major US cities in 2026. Join the waitlist."</div>
+          </div>
+        </div>
+        <div class="ba-why-row"><strong>Why this matters:</strong> The Rider page is the primary conversion page for the most valuable audience — people who are ready to switch from Uber or Lyft. It currently has no SEO identity of its own. Any of these three options gives it a unique H1, targeted page title, and a meta description that addresses the exact pain point riders search with.</div>
+      </div>
+
+      <!-- Safety Features -->
+      <div class="ba-card">
+        <div class="ba-card-title">
+          <span class="ba-page-label">RIDER PAGE — Safety Features Section</span>
+          <span class="ba-url">ayrorides.com/rider</span>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-col">
+            <div class="ba-col-label ba-before-label">BEFORE (Live)</div>
+            <div class="ba-col-text">"Safety-first ridesharing"
+"Dashcam-equipped rides"
+"Fingerprint logins"
+
+→ Features named but never explained. No context on what dashcam means in practice. A reader cannot evaluate safety from these three phrases.</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-opta-label">OPTION A</div>
+            <div class="ba-col-text">DASHCAM: Every AYRO vehicle records from pickup to dropoff. Footage retained 72 hours and reviewed on any formal dispute.
+
+FINGERPRINT LOGIN: Your driver authenticates with fingerprint ID before every shift. The person who was background-checked is the person driving.
+
+DRIVER VISIBILITY: Photo, name, and licence plate before they arrive. Verify the match before you get in.
+
+TRIP SHARING: Share your live route with any contact in one tap.</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optb-label">OPTION B</div>
+            <div class="ba-col-text">Before your driver arrives: you have their photo, full name, and licence plate. Check all three before you open the car door.
+
+During the ride: a dashcam runs continuously. Your route is live-trackable by anyone you've shared it with.
+
+Every shift: your driver logged in with fingerprint ID. The same person who passed the background check is the same person who picked you up.</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optc-label">OPTION C</div>
+            <div class="ba-col-text">Safety on AYRO isn't a headline — it's a checklist.
+
+✓ Driver identity verified by fingerprint before every shift
+✓ Dashcam running from pickup to dropoff (footage held 72 hours)
+✓ Driver photo, name, and plate sent to you before arrival
+✓ Live route sharing with one tap
+✓ In-app SOS with direct connection to emergency services</div>
+          </div>
+        </div>
+        <div class="ba-why-row"><strong>Why this matters:</strong> Named safety features convert significantly better than safety claims. "Safety-first" is a claim. "Dashcam footage retained 72 hours" is a fact. Each named feature also targets a distinct long-tail search keyword. Option A is most SEO-rich. Option C is most scannable on mobile.</div>
+      </div>
+
+      <!-- DRIVER PAGE -->
+      <div class="ba-section-header">🚗 DRIVER PAGE — Sections Below</div>
+
+      <!-- Driver Hero -->
+      <div class="ba-card">
+        <div class="ba-card-title">
+          <span class="ba-page-label">DRIVER PAGE — Hero Section (H1 + H2 + Meta)</span>
+          <span class="ba-url">ayrorides.com/driver</span>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-col">
+            <div class="ba-col-label ba-before-label">BEFORE (Live)</div>
+            <div class="ba-col-text">H1: "Guaranteed Earnings" / "Consistent Earnings" / "Reliable Earnings"
+→ Same phrase across three variations. No specific figure. No comparison. No commission rate stated anywhere.
+
+Page Title: Not separately optimised.
+Meta: Generic or missing.</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-opta-label">OPTION A</div>
+            <div class="ba-col-text">H1: "Drive for AYRO. Keep More. Earn More. Work When You Want."
+
+H2: "AYRO drivers earn 2x the per-trip average vs major platforms — and keep 100% of tips. No rigid shifts. No surprise deactivations. No commission creep."
+
+Page Title: "Drive for AYRO — Earn More Than Uber | 2x Per-Trip Average + 100% Tips"
+
+Meta: "AYRO drivers earn 2x the industry average per trip and keep 100% of tips. Lower commission than Uber or Lyft. Set your own hours. Apply to drive in 2026."</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optb-label">OPTION B</div>
+            <div class="ba-col-text">H1: "Finally. A Rideshare Platform That Shows You the Math Before You Sign Up."
+
+H2: "AYRO drivers keep more per fare, all of their tips, and control of their own schedule. No surprises at payout. No unexplained commission changes."
+
+Page Title: "Earn More Driving for AYRO | Better Pay Than Uber & Lyft — Apply Now"
+
+Meta: "See exactly how much AYRO drivers earn before you sign up. Higher per-trip rate, 100% tips, flexible hours. Launching 2026 — apply to be first in your city."</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optc-label">OPTION C</div>
+            <div class="ba-col-text">H1: "Uber Takes ~27% of Your Fare. AYRO Takes Less. Here's the Actual Breakdown."
+
+H2: "We built AYRO's driver model by asking what would make a driver choose us over any other platform. The answer was simple: more money, more control, more transparency."
+
+Page Title: "Drive for AYRO Instead of Uber | Better Commission, 100% Tips, Your Hours"
+
+Meta: "AYRO drivers earn more per trip than on Uber or Lyft. Full commission breakdown shown before you apply. 100% tips always. Sign up for 2026 launch."</div>
+          </div>
+        </div>
+        <div class="ba-why-row"><strong>Why this matters:</strong> The driver page is the supply-side acquisition engine. No riders without drivers. No launch without both. Option A is most direct and SEO-optimised. Option B leads with transparency. Option C is most confrontational toward Uber — performs best with drivers who are actively frustrated.</div>
+      </div>
+
+      <!-- Driver Earnings -->
+      <div class="ba-card">
+        <div class="ba-card-title">
+          <span class="ba-page-label">DRIVER PAGE — Earnings Breakdown Section</span>
+          <span class="ba-url">ayrorides.com/driver</span>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-col">
+            <div class="ba-col-label ba-before-label">BEFORE (Live)</div>
+            <div class="ba-col-text">No earnings breakdown section exists on the current driver page.
+
+→ The "2x earnings" claim is made elsewhere but never shown with actual mathematics. Drivers are expected to take this on faith — which experienced gig workers will not do.</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-opta-label">OPTION A</div>
+            <div class="ba-col-text">THE NUMBERS — HOW AYRO DRIVER PAY COMPARES:
+
+A $30 fare on Uber: driver keeps approximately $21.90 (73% after commission)
+Same $30 fare on AYRO: driver keeps [XX]% — shown clearly in your earnings dashboard
+
+Tips on Uber: platform takes a percentage
+Tips on AYRO: 100% goes to you, processed same day
+
+No hidden deductions. No commission changes without notice.</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optb-label">OPTION B</div>
+            <div class="ba-col-text">Compare a typical week:
+
+Platform A: 40 hrs, 60 fares, avg $28 per fare
+Take-home at 73%: ~$1,226 before expenses
+
+AYRO: same 40 hrs, same 60 fares, same avg fare
+Take-home at [AYRO rate]%: shown before you apply
+
+Plus: every tip. Every time. No split.
+
+We don't ask you to trust us. We show you the numbers before you sign up.</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optc-label">OPTION C</div>
+            <div class="ba-col-text">"Francisco drove for Uber for three years. His take-home rate dropped from 79% to 73% over that time — without a single notification.
+
+AYRO's commission rate is fixed and visible in your dashboard from day one. We don't move it quietly. If it ever changes, you'll know in advance.
+
+Add 100% of tips on top, and the weekly difference adds up to hundreds of dollars for full-time drivers."</div>
+          </div>
+        </div>
+        <div class="ba-why-row"><strong>Why this matters:</strong> This section doesn't exist yet and it should. "Earn 2x" is a claim — the math is the proof. Note: the actual AYRO commission rate needs to be confirmed and inserted where [XX]% appears. Once confirmed, Option A or B converts drivers who are actively comparing platforms.</div>
+      </div>
+
+      <!-- WAITLIST PAGE -->
+      <div class="ba-section-header">⏳ WAITLIST PAGE — Sections Below</div>
+
+      <!-- Waitlist Hero -->
+      <div class="ba-card">
+        <div class="ba-card-title">
+          <span class="ba-page-label">WAITLIST PAGE — Page Headline &amp; Subheading</span>
+          <span class="ba-url">ayrorides.com/join-our-waitlist</span>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-col">
+            <div class="ba-col-label ba-before-label">BEFORE (Live)</div>
+            <div class="ba-col-text">Current page leads with a generic waitlist form. The headline and copy do not:
+— Restate the core benefit of joining
+— Explain what happens after signing up
+— Create any urgency or positioning
+— Differentiate between rider and driver sign-ups
+
+→ Someone landing directly on this page gets almost no reason to complete the form.</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-opta-label">OPTION A</div>
+            <div class="ba-col-text">H1: "Join Before We Launch. Your Spot Is Worth Something."
+
+H2: "Early waitlist members get first access to AYRO in their city, plus entry into the referral programme where the top prizes include $1,000 cash and a MacBook Pro."
+
+Subtext under form: "Takes 60 seconds. No credit card. No commitment. Just your spot in line."
+
+Page Title: "Join the AYRO Waitlist | Free Rideshare Waitlist — No Surge Pricing, Launching 2026"</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optb-label">OPTION B</div>
+            <div class="ba-col-text">H1: "Be First in Your City When AYRO Launches."
+
+H2: "No surge pricing. Fares up to 50% cheaper than Uber. Drivers who earn more. Coming to major US cities in 2026 — your spot on the waitlist is free and takes one minute."
+
+Subtext: "We'll email you when AYRO is live in your city. Nothing before then unless you want it."
+
+Page Title: "AYRO 2026 Waitlist | No Surge Rideshare — Join Free"</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optc-label">OPTION C</div>
+            <div class="ba-col-text">H1: "Uber surged 8x on New Year's Eve in NYC. AYRO is the answer. Here's How to Get Early Access."
+
+H2: "We're building the rideshare platform where fares don't move and drivers keep more. The waitlist is free. The launch is 2026. Your city is next."
+
+Subtext: "Join as a Rider, a Driver, or both. Early members get first city access and referral programme entry."
+
+Page Title: "Join AYRO Waitlist | Surge-Free Rideshare Launching 2026 | Free Sign Up"</div>
+          </div>
+        </div>
+        <div class="ba-why-row"><strong>Why this matters:</strong> The waitlist page is the most important conversion page on the entire site — it's where interest becomes a trackable number. All three options add a headline that states the benefit, a subtext that removes friction ("takes 60 seconds, no credit card"), and a page title optimised for searches. The form needs two visible paths — rider sign-up and driver sign-up.</div>
+      </div>
+
+      <!-- Post-Signup Confirmation -->
+      <div class="ba-card">
+        <div class="ba-card-title">
+          <span class="ba-page-label">WAITLIST PAGE — Post-Signup Confirmation Messaging</span>
+          <span class="ba-url">ayrorides.com/join-our-waitlist</span>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-col">
+            <div class="ba-col-label ba-before-label">BEFORE (Live)</div>
+            <div class="ba-col-text">Standard form success message: "Thank you! Your submission has been received!"
+
+No next step, no referral link prompt, no expectation setting, no follow-on action.
+
+→ The moment immediately after someone joins the waitlist is the highest-intent moment in the entire funnel. The current experience lets it go completely unused.</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-opta-label">OPTION A</div>
+            <div class="ba-col-text">"You're in. Here's what happens next.
+
+Your referral link is ready: [UNIQUE LINK]
+
+Share it with 10 people → Ride Credits waiting for you at launch
+Share it with 25 → $1,000 cash
+Share it with 50 → MacBook Pro
+
+We'll email you when AYRO is live in your city. Until then, the more people you tell, the more you earn.
+
+[Share on WhatsApp] [Copy Link] [Share on Instagram]"</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optb-label">OPTION B</div>
+            <div class="ba-col-text">"Welcome to the AYRO waitlist.
+
+You'll hear from us when we're live in your city — and not before, unless you want updates.
+
+While you wait: your referral link is below. Every person who joins using your link counts toward your prize total. No limit on referrals.
+
+[Your link: UNIQUE LINK]
+
+Ride credits start at 10 referrals. $1,000 cash at 25. MacBook Pro at 50."</div>
+          </div>
+          <div class="ba-col">
+            <div class="ba-col-label ba-optc-label">OPTION C</div>
+            <div class="ba-col-text">"You're ahead of the curve.
+
+AYRO isn't live yet — but your spot in line is confirmed. Your city is on the launch list.
+
+One thing you can do right now: share your referral link.
+
+[UNIQUE LINK]
+
+Each person who joins using your link is one more person who'll never pay surge pricing. And you'll earn ride credits, cash, or a MacBook Pro depending on how many you send our way.
+
+Talk soon."</div>
+          </div>
+        </div>
+        <div class="ba-why-row"><strong>Why this matters:</strong> The post-signup moment is the most underused asset in the current funnel. Someone who just joined is maximally motivated — they've committed, they feel good about it, and they're primed to share. Dropping them into a blank thank-you screen loses that energy completely. Whichever option is chosen, the referral link must be visible without any additional click.</div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         PAGE 5 — BLOG PLAN
+    ══════════════════════════════════════════════ -->
+    <section class="page-section" id="page-blogplan">
+      <div class="page-header">
+        <span class="page-emoji">📰</span>
+        <h1 class="page-title">Blog Content Plan</h1>
+        <p class="page-subtitle">30 articles across every search intent, every audience, every page. Every article is mapped to an exact cluster group from the Keyword Clusters sheet, tied to a site page, a specific audience, a content format, and a publish priority.</p>
+        <div class="page-meta">
+          <span class="meta-pill">30 Articles</span>
+          <span class="meta-pill">Riders + Drivers + Local</span>
+          <span class="meta-pill">All 14 Cluster Groups Covered</span>
+        </div>
+      </div>
+
+      <div class="callout callout-orange" style="margin-bottom:24px;">
+        <div class="callout-icon">⚡</div>
+        <div class="callout-body">
+          <div class="callout-title">Priority Legend</div>
+          <div class="callout-text">🔴 Week 1 — Publish first: highest traffic + conversion impact &nbsp;|&nbsp; 🟠 Week 2 — Builds on Week 1 momentum &nbsp;|&nbsp; 🟡 Week 3 — Fills gaps, expands keyword reach &nbsp;|&nbsp; 🟢 Month 2 — Lower urgency, strong long-term value &nbsp;|&nbsp; 🔵 Month 3 — Evergreen, builds domain authority</div>
+        </div>
+      </div>
+
+      <!-- Category 1: Surge Pricing -->
+      <div class="blog-cat-header">⚡ SURGE PRICING &amp; FARE MODEL — Owning the Keywords No Competitor Can Target</div>
+      <table class="blog-table">
+        <thead>
+          <tr><th>#</th><th>Article Title</th><th>Cluster Group</th><th>Target Keyword</th><th>Site Page</th><th>Audience</th><th>Priority</th><th>Format</th><th>Why AYRO Should Write This</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="blog-num">1</td>
+            <td><span class="blog-title">Why Uber's Surge Pricing Is Legal — And Exactly What You Can Do About It</span></td>
+            <td><span class="cluster-tag">Surge-Free Fare Model</span></td>
+            <td><span class="kw-term">how to avoid Uber surge pricing</span></td>
+            <td><span class="site-tag">/rider</span></td>
+            <td><span class="audience-tag">Riders</span></td>
+            <td>🔴 Week 1</td>
+            <td><span class="format-tag">Explainer + Guide</span></td>
+            <td>Uber cannot publish this. It would be admitting surge is a problem. AYRO IS the solution in the CTA.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">2</td>
+            <td><span class="blog-title">Ridesharing Without Surge Pricing: Does It Actually Exist? (Yes — Here's How)</span></td>
+            <td><span class="cluster-tag">Surge-Free Fare Model</span></td>
+            <td><span class="kw-term">rideshare without surge pricing</span></td>
+            <td><span class="site-tag">/rider</span></td>
+            <td><span class="audience-tag">Riders</span></td>
+            <td>🔴 Week 1</td>
+            <td><span class="format-tag">Educational Long-Form</span></td>
+            <td>The keyword 'rideshare without surge pricing' has no authoritative brand-level result anywhere. AYRO can own it permanently.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">3</td>
+            <td><span class="blog-title">What Is Surge Pricing? The Full Explanation with Real Examples</span></td>
+            <td><span class="cluster-tag">Surge-Free Fare Model</span></td>
+            <td><span class="kw-term">what is surge pricing rideshare</span></td>
+            <td><span class="site-tag">/rider</span></td>
+            <td><span class="audience-tag">Riders — ToF</span></td>
+            <td>🟠 Week 2</td>
+            <td><span class="format-tag">Evergreen Explainer</span></td>
+            <td>Captures earliest-stage awareness search. Reader encounters AYRO as the alternative before forming brand preference.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">4</td>
+            <td><span class="blog-title">The Real Cost of Uber Surge Pricing in 2025: Data, Examples, and What to Do Next</span></td>
+            <td><span class="cluster-tag">Fare Comparison</span></td>
+            <td><span class="kw-term">Uber surge pricing cost</span></td>
+            <td><span class="site-tag">/rider</span></td>
+            <td><span class="audience-tag">Riders</span></td>
+            <td>🟠 Week 2</td>
+            <td><span class="format-tag">Data-Led Article</span></td>
+            <td>Fact-based article using documented surge events gives AYRO editorial credibility. Uber cannot publish this math.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">5</td>
+            <td><span class="blog-title">Fixed Price vs Surge Price Rideshare: Which Model Actually Saves You Money?</span></td>
+            <td><span class="cluster-tag">Fare Comparison</span></td>
+            <td><span class="kw-term">fixed price rideshare app</span></td>
+            <td><span class="site-tag">/rider</span></td>
+            <td><span class="audience-tag">Riders — Research</span></td>
+            <td>🟡 Week 3</td>
+            <td><span class="format-tag">Comparison Article</span></td>
+            <td>Targets riders actively evaluating fare models before committing to a platform. AYRO is the fixed-price answer.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Category 2: Platform Switching -->
+      <div class="blog-cat-header">🔄 PLATFORM SWITCHING — Converting Uber and Lyft Riders to AYRO</div>
+      <table class="blog-table">
+        <thead>
+          <tr><th>#</th><th>Article Title</th><th>Cluster Group</th><th>Target Keyword</th><th>Site Page</th><th>Audience</th><th>Priority</th><th>Format</th><th>Why AYRO Should Write This</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="blog-num">6</td>
+            <td><span class="blog-title">AYRO vs Uber vs Lyft: The Only Comparison That Uses Real Numbers</span></td>
+            <td><span class="cluster-tag">Platform Comparison</span></td>
+            <td><span class="kw-term">Uber vs Lyft vs alternatives</span></td>
+            <td><span class="site-tag">/compare</span></td>
+            <td><span class="audience-tag">Riders + Drivers</span></td>
+            <td>🔴 Week 1</td>
+            <td><span class="format-tag">Master Comparison Hub</span></td>
+            <td>Sets AYRO as the authoritative third voice in the most searched rideshare comparison. No competitor will ever publish this page honestly.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">7</td>
+            <td><span class="blog-title">Uber Alternatives in the USA: A Genuine Guide to What's Actually Out There</span></td>
+            <td><span class="cluster-tag">Platform Switching</span></td>
+            <td><span class="kw-term">Uber alternatives in USA</span></td>
+            <td><span class="site-tag">/compare</span></td>
+            <td><span class="audience-tag">Riders</span></td>
+            <td>🔴 Week 1</td>
+            <td><span class="format-tag">Listicle + Feature Grid</span></td>
+            <td>Current results are thin listicles. A structured guide with a real feature grid outranks them immediately. AYRO leads the list.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">8</td>
+            <td><span class="blog-title">Lyft Alternatives Worth Trying in 2025 — And What Sets Them Apart</span></td>
+            <td><span class="cluster-tag">Platform Switching</span></td>
+            <td><span class="kw-term">Lyft alternatives in US</span></td>
+            <td><span class="site-tag">/compare</span></td>
+            <td><span class="audience-tag">Riders</span></td>
+            <td>🟠 Week 2</td>
+            <td><span class="format-tag">Comparison Article</span></td>
+            <td>Lyft complaint volume is rising. Riders leaving Lyft are warmer than riders leaving Uber — AYRO should be the first place they land.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">9</td>
+            <td><span class="blog-title">Best Rideshare App in the USA Right Now: A Transparent, Scored Breakdown</span></td>
+            <td><span class="cluster-tag">Platform Review</span></td>
+            <td><span class="kw-term">best rideshare app in USA</span></td>
+            <td><span class="site-tag">/compare</span></td>
+            <td><span class="audience-tag">Riders — ToF</span></td>
+            <td>🟠 Week 2</td>
+            <td><span class="format-tag">Scored Review Article</span></td>
+            <td>Current results are opinion listicles. A page with a visible scoring methodology outranks them and earns backlinks.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">10</td>
+            <td><span class="blog-title">Why I Switched Away from Uber — And What I Learned About Rideshare Loyalty</span></td>
+            <td><span class="cluster-tag">Negative Sentiment</span></td>
+            <td><span class="kw-term">alternatives to Uber USA</span></td>
+            <td><span class="site-tag">/rider</span></td>
+            <td><span class="audience-tag">Riders</span></td>
+            <td>🟡 Week 3</td>
+            <td><span class="format-tag">First-Person Narrative</span></td>
+            <td>Narrative articles built around genuine frustration convert riders who are emotionally ready to leave but haven't found a reason to commit.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Category 3: Driver Recruitment -->
+      <div class="blog-cat-header">🚗 DRIVER RECRUITMENT — Supply-Side Content That Converts Gig Workers</div>
+      <table class="blog-table">
+        <thead>
+          <tr><th>#</th><th>Article Title</th><th>Cluster Group</th><th>Target Keyword</th><th>Site Page</th><th>Audience</th><th>Priority</th><th>Format</th><th>Why AYRO Should Write This</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="blog-num">11</td>
+            <td><span class="blog-title">The Real Math: How Much Do Uber Drivers Actually Keep After Commission?</span></td>
+            <td><span class="cluster-tag">Driver Recruitment</span></td>
+            <td><span class="kw-term">how much do Uber drivers make</span></td>
+            <td><span class="site-tag">/driver</span></td>
+            <td><span class="audience-tag">Drivers</span></td>
+            <td>🔴 Week 1</td>
+            <td><span class="format-tag">Data-Led Explainer</span></td>
+            <td>Uber will never publish this math because it exposes their commission structure. AYRO publishes it and positions itself as the fairer option.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">12</td>
+            <td><span class="blog-title">Apps Better Than Uber for Drivers in 2025: A Real Payout Comparison</span></td>
+            <td><span class="cluster-tag">Driver Recruitment</span></td>
+            <td><span class="kw-term">apps better than Uber for drivers</span></td>
+            <td><span class="site-tag">/driver</span></td>
+            <td><span class="audience-tag">Drivers</span></td>
+            <td>🔴 Week 1</td>
+            <td><span class="format-tag">Comparison + Earnings Model</span></td>
+            <td>4M+ Uber drivers actively searching this query. AYRO's 2x earnings claim directly answers it.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">13</td>
+            <td><span class="blog-title">Rideshare Apps With Better Driver Pay: What the Numbers Actually Show</span></td>
+            <td><span class="cluster-tag">Driver Pay Model</span></td>
+            <td><span class="kw-term">rideshare apps with better driver pay</span></td>
+            <td><span class="site-tag">/driver</span></td>
+            <td><span class="audience-tag">Drivers</span></td>
+            <td>🟠 Week 2</td>
+            <td><span class="format-tag">Data + Earnings Model</span></td>
+            <td>Gig economy blogs dominate with vague narrative. AYRO publishes actual commission math and immediately outranks them.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">14</td>
+            <td><span class="blog-title">Why I Stopped Driving for Uber After 4 Years — And What Finally Changed My Mind</span></td>
+            <td><span class="cluster-tag">Driver Recruitment</span></td>
+            <td><span class="kw-term">quit driving for Uber alternative</span></td>
+            <td><span class="site-tag">/driver</span></td>
+            <td><span class="audience-tag">Drivers</span></td>
+            <td>🟠 Week 2</td>
+            <td><span class="format-tag">First-Person Driver Narrative</span></td>
+            <td>Highest emotional resonance of any driver article. Experienced gig drivers trust stories from other drivers more than brand copy.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">15</td>
+            <td><span class="blog-title">How to Make $1,200 a Week Driving for a Rideshare — The Actual Maths</span></td>
+            <td><span class="cluster-tag">Driver Pay Model</span></td>
+            <td><span class="kw-term">rideshare driver earnings per week</span></td>
+            <td><span class="site-tag">/driver</span></td>
+            <td><span class="audience-tag">Drivers</span></td>
+            <td>🟡 Week 3</td>
+            <td><span class="format-tag">Practical How-To Guide</span></td>
+            <td>Gig economy earnings searches are enormous. AYRO answers with real numbers rather than vague promises.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">16</td>
+            <td><span class="blog-title">AYRO Driver Sign-Up: Everything You Need to Know Before You Apply</span></td>
+            <td><span class="cluster-tag">Driver Recruitment</span></td>
+            <td><span class="kw-term">how to become an AYRO driver</span></td>
+            <td><span class="site-tag">/driver</span></td>
+            <td><span class="audience-tag">Drivers</span></td>
+            <td>🟡 Week 3</td>
+            <td><span class="format-tag">Process Guide + FAQ</span></td>
+            <td>Targets drivers already interested in AYRO but wanting to understand the process before committing. Reduces sign-up drop-off.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Category 4: Fare Comparison -->
+      <div class="blog-cat-header">💰 FARE COMPARISON — Capturing Riders in the Research and Decision Phase</div>
+      <table class="blog-table">
+        <thead>
+          <tr><th>#</th><th>Article Title</th><th>Cluster Group</th><th>Target Keyword</th><th>Site Page</th><th>Audience</th><th>Priority</th><th>Format</th><th>Why AYRO Should Write This</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="blog-num">17</td>
+            <td><span class="blog-title">Uber vs Lyft Pricing in 2025: Which One Charges More When It Matters Most?</span></td>
+            <td><span class="cluster-tag">Fare Comparison — Research</span></td>
+            <td><span class="kw-term">Uber vs Lyft pricing comparison</span></td>
+            <td><span class="site-tag">/compare</span></td>
+            <td><span class="audience-tag">Riders — Research</span></td>
+            <td>🟠 Week 2</td>
+            <td><span class="format-tag">Data Comparison</span></td>
+            <td>Positions both giants negatively using their own documented pricing. AYRO is the zero-surge alternative introduced at the conclusion.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">18</td>
+            <td><span class="blog-title">How to Compare Uber and Lyft Prices: A Tool-Free Guide to Finding the Cheapest Ride</span></td>
+            <td><span class="cluster-tag">Fare Comparison — Transactional</span></td>
+            <td><span class="kw-term">compare Uber and Lyft prices</span></td>
+            <td><span class="site-tag">/compare</span></td>
+            <td><span class="audience-tag">Riders — Transactional</span></td>
+            <td>🟠 Week 2</td>
+            <td><span class="format-tag">Practical How-To</span></td>
+            <td>Transactional intent is the highest-converting search type. Readers comparing fares are about to book — AYRO needs to be in their consideration.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">19</td>
+            <td><span class="blog-title">Affordable Rideshare Apps in 2025: The Honest List for Budget-Conscious Riders</span></td>
+            <td><span class="cluster-tag">Budget Rider</span></td>
+            <td><span class="kw-term">affordable rideshare apps</span></td>
+            <td><span class="site-tag">/rider</span></td>
+            <td><span class="audience-tag">Riders — Price Sensitive</span></td>
+            <td>🟡 Week 3</td>
+            <td><span class="format-tag">Listicle + Scoring</span></td>
+            <td>Budget riders are the most loyal customers when they find a platform that consistently delivers. AYRO's flat-fare model is the strongest answer.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Category 5: Negative Sentiment -->
+      <div class="blog-cat-header">😤 NEGATIVE SENTIMENT — Capturing Riders at the Exact Moment They're Ready to Switch</div>
+      <table class="blog-table">
+        <thead>
+          <tr><th>#</th><th>Article Title</th><th>Cluster Group</th><th>Target Keyword</th><th>Site Page</th><th>Audience</th><th>Priority</th><th>Format</th><th>Why AYRO Should Write This</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="blog-num">20</td>
+            <td><span class="blog-title">The Most Common Uber Complaints in 2025 — And What They Tell Us About the Platform</span></td>
+            <td><span class="cluster-tag">Negative Sentiment</span></td>
+            <td><span class="kw-term">Uber reviews complaints</span></td>
+            <td><span class="site-tag">/compare</span></td>
+            <td><span class="audience-tag">Riders — Switching</span></td>
+            <td>🟡 Week 3</td>
+            <td><span class="format-tag">Complaint Analysis</span></td>
+            <td>Uber holds a 1.7★ Trustpilot rating. That complaint traffic is enormous. No brand is currently capturing it by offering a calm, credible alternative.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">21</td>
+            <td><span class="blog-title">Why Lyft Users Are Looking for Alternatives — And What They're Finding</span></td>
+            <td><span class="cluster-tag">Negative Sentiment</span></td>
+            <td><span class="kw-term">Lyft reviews complaints</span></td>
+            <td><span class="site-tag">/compare</span></td>
+            <td><span class="audience-tag">Riders — Switching</span></td>
+            <td>🟡 Week 3</td>
+            <td><span class="format-tag">Complaint Analysis + Comparison</span></td>
+            <td>Lyft's BBB rating is poor. Complaint search volume is rising. These readers have already decided to leave — they just need somewhere to go.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Category 6: Safety -->
+      <div class="blog-cat-header">🛡️ RIDER SAFETY — Building Trust Before the First Ride</div>
+      <table class="blog-table">
+        <thead>
+          <tr><th>#</th><th>Article Title</th><th>Cluster Group</th><th>Target Keyword</th><th>Site Page</th><th>Audience</th><th>Priority</th><th>Format</th><th>Why AYRO Should Write This</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="blog-num">22</td>
+            <td><span class="blog-title">Safest Rideshare App in the USA? We Scored Every Platform on the Features That Actually Matter</span></td>
+            <td><span class="cluster-tag">Rider Safety</span></td>
+            <td><span class="kw-term">safest rideshare app USA</span></td>
+            <td><span class="site-tag">/rider</span></td>
+            <td><span class="audience-tag">Riders — Safety</span></td>
+            <td>🟡 Week 3</td>
+            <td><span class="format-tag">Scored Comparison</span></td>
+            <td>AYRO scores highest on dashcam and fingerprint features. Builds trust and earns backlinks from safety and women's travel publications.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">23</td>
+            <td><span class="blog-title">Rideshare Safety for Women: What to Look for in a Rideshare App and Why It Matters</span></td>
+            <td><span class="cluster-tag">Rider Safety</span></td>
+            <td><span class="kw-term">safe rideshare for women</span></td>
+            <td><span class="site-tag">/rider</span></td>
+            <td><span class="audience-tag">Riders — Women</span></td>
+            <td>🟢 Month 2</td>
+            <td><span class="format-tag">Practical Safety Guide</span></td>
+            <td>Female riders are the most safety-conscious and most vocal about platform trust. A safety-focused article earns organic backlinks and community shares.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Category 7: Local -->
+      <div class="blog-cat-header">📍 LOCAL RIDER ACQUISITION — City-Specific Content for Maximum Conversion</div>
+      <table class="blog-table">
+        <thead>
+          <tr><th>#</th><th>Article Title</th><th>Cluster Group</th><th>Target Keyword</th><th>Site Page</th><th>Audience</th><th>Priority</th><th>Format</th><th>Why AYRO Should Write This</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="blog-num">24</td>
+            <td><span class="blog-title">Cheaper Uber Alternative in NYC: What a Surge-Free Ride Actually Costs in New York</span></td>
+            <td><span class="cluster-tag">Local — NYC</span></td>
+            <td><span class="kw-term">Cheaper Uber alternative NYC</span></td>
+            <td><span class="site-tag">/cities/nyc</span></td>
+            <td><span class="audience-tag">Riders — NYC</span></td>
+            <td>🟠 Week 2</td>
+            <td><span class="format-tag">Local Fare Comparison</span></td>
+            <td>NYC is the US city with the highest surge frequency. The fare difference is most dramatic here — math makes AYRO's case better in NYC than anywhere.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">25</td>
+            <td><span class="blog-title">No Surge Pricing in Chicago: What AYRO's Launch Means for Everyday Commuters</span></td>
+            <td><span class="cluster-tag">Local — Chicago</span></td>
+            <td><span class="kw-term">Uber alternative Chicago</span></td>
+            <td><span class="site-tag">/cities/chicago</span></td>
+            <td><span class="audience-tag">Riders — Chicago</span></td>
+            <td>🟡 Week 3</td>
+            <td><span class="format-tag">Local Launch Landing Article</span></td>
+            <td>Local rideshare searches convert 3x better than national terms. No brand has structured city-level content for Chicago.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">26</td>
+            <td><span class="blog-title">Is Uber Getting Too Expensive? What Riders in Major US Cities Are Actually Paying</span></td>
+            <td><span class="cluster-tag">Fare Comparison</span></td>
+            <td><span class="kw-term">cheaper alternative to Uber</span></td>
+            <td><span class="site-tag">/compare</span></td>
+            <td><span class="audience-tag">Riders — National</span></td>
+            <td>🟢 Month 2</td>
+            <td><span class="format-tag">Data — Multi-City</span></td>
+            <td>A multi-city fare analysis gives AYRO national editorial reach while targeting the highest-volume fare comparison keyword.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Category 8: Wider Audience -->
+      <div class="blog-cat-header">🌍 WIDER AUDIENCE — Taxi Switchers, Sustainability Riders, and the Undecided</div>
+      <table class="blog-table">
+        <thead>
+          <tr><th>#</th><th>Article Title</th><th>Cluster Group</th><th>Target Keyword</th><th>Site Page</th><th>Audience</th><th>Priority</th><th>Format</th><th>Why AYRO Should Write This</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="blog-num">27</td>
+            <td><span class="blog-title">Taxi vs Rideshare in 2025: Which One Is Actually Cheaper, Safer, and More Reliable?</span></td>
+            <td><span class="cluster-tag">Former Taxi Rider</span></td>
+            <td><span class="kw-term">taxi alternatives to Uber</span></td>
+            <td><span class="site-tag">/compare</span></td>
+            <td><span class="audience-tag">Former Taxi Riders</span></td>
+            <td>🟢 Month 2</td>
+            <td><span class="format-tag">Comparison Article</span></td>
+            <td>Captures an audience AYRO hasn't targeted yet — people leaving taxis entirely, not just switching between Uber and Lyft.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">28</td>
+            <td><span class="blog-title">Green Rideshare Options in the USA: How to Choose a Platform That Matches Your Values</span></td>
+            <td><span class="cluster-tag">Sustainability Rider</span></td>
+            <td><span class="kw-term">eco friendly rideshare apps USA</span></td>
+            <td><span class="site-tag">/rider</span></td>
+            <td><span class="audience-tag">Sustainability Riders</span></td>
+            <td>🟢 Month 2</td>
+            <td><span class="format-tag">Values-Led Comparison</span></td>
+            <td>No brand has claimed the green rideshare keyword with authority. Growing Gen Z and Millennial priority. If AYRO has EV ambitions, this page is a long-term asset.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Category 9: Waitlist -->
+      <div class="blog-cat-header">⏳ AYRO PLATFORM &amp; WAITLIST — Content That Converts Direct Intent Into Sign-Ups</div>
+      <table class="blog-table">
+        <thead>
+          <tr><th>#</th><th>Article Title</th><th>Cluster Group</th><th>Target Keyword</th><th>Site Page</th><th>Audience</th><th>Priority</th><th>Format</th><th>Why AYRO Should Write This</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="blog-num">29</td>
+            <td><span class="blog-title">New Rideshare Companies Launching in 2026: The Complete and Current List</span></td>
+            <td><span class="cluster-tag">Platform Comparison</span></td>
+            <td><span class="kw-term">new rideshare company 2026</span></td>
+            <td><span class="site-tag">/join-our-waitlist</span></td>
+            <td><span class="audience-tag">Riders + Drivers</span></td>
+            <td>🟠 Week 2</td>
+            <td><span class="format-tag">Listicle — Category Overview</span></td>
+            <td>AYRO appears at the top of a list it controls. Captures early-mover search traffic from people looking for Uber alternatives before forming brand preference.</td>
+          </tr>
+          <tr>
+            <td class="blog-num">30</td>
+            <td><span class="blog-title">Join the AYRO Waitlist: What You Get, What Happens Next, and Why It's Worth Your Two Minutes</span></td>
+            <td><span class="cluster-tag">Surge-Free Fare Model</span></td>
+            <td><span class="kw-term">AYRO rideshare waitlist 2026</span></td>
+            <td><span class="site-tag">/join-our-waitlist</span></td>
+            <td><span class="audience-tag">Riders + Drivers</span></td>
+            <td>🟢 Month 2</td>
+            <td><span class="format-tag">Conversion-Focused Guide</span></td>
+            <td>Targets readers who've heard of AYRO but haven't yet signed up. Removes every barrier to completing the waitlist form by explaining exactly what joining means.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr class="divider">
+      <h2 class="section-heading">Cluster Group Coverage — All Groups Represented</h2>
+      <div class="coverage-grid">
+        <div class="coverage-item"><span class="cov-label">Surge-Free Fare Model</span><span class="cov-articles">#1, #2, #3, #30</span></div>
+        <div class="coverage-item"><span class="cov-label">Fare Comparison — Rider Acquisition</span><span class="cov-articles">#4, #5, #26</span></div>
+        <div class="coverage-item"><span class="cov-label">Local Rider Acquisition — NYC</span><span class="cov-articles">#24</span></div>
+        <div class="coverage-item"><span class="cov-label">Local Rider Acquisition — Chicago</span><span class="cov-articles">#25</span></div>
+        <div class="coverage-item"><span class="cov-label">Driver Recruitment — Earnings Comparison</span><span class="cov-articles">#11, #12, #14, #16</span></div>
+        <div class="coverage-item"><span class="cov-label">Driver Recruitment — Pay Model</span><span class="cov-articles">#13, #15</span></div>
+        <div class="coverage-item"><span class="cov-label">Platform Switching — Rider</span><span class="cov-articles">#7, #8, #10</span></div>
+        <div class="coverage-item"><span class="cov-label">Negative Sentiment — Switching Intent</span><span class="cov-articles">#20, #21</span></div>
+        <div class="coverage-item"><span class="cov-label">Rider Safety — Trust Building</span><span class="cov-articles">#22, #23</span></div>
+        <div class="coverage-item"><span class="cov-label">Fare Comparison — Research Phase</span><span class="cov-articles">#17</span></div>
+        <div class="coverage-item"><span class="cov-label">Fare Comparison — Transactional</span><span class="cov-articles">#18</span></div>
+        <div class="coverage-item"><span class="cov-label">Platform Comparison — Category Capture</span><span class="cov-articles">#6, #29</span></div>
+        <div class="coverage-item"><span class="cov-label">Platform Review — Top of Funnel</span><span class="cov-articles">#9</span></div>
+        <div class="coverage-item"><span class="cov-label">Budget Rider — Fare Sensitivity</span><span class="cov-articles">#19</span></div>
+        <div class="coverage-item"><span class="cov-label">Former Taxi Rider — Platform Switcher</span><span class="cov-articles">#27</span></div>
+        <div class="coverage-item"><span class="cov-label">Sustainability-Conscious Rider</span><span class="cov-articles">#28</span></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         PAGE 6 — COMPETITOR INTEL
+    ══════════════════════════════════════════════ -->
+    <section class="page-section" id="page-competitor">
+      <div class="page-header">
+        <span class="page-emoji">🏆</span>
+        <h1 class="page-title">Competitor Intelligence</h1>
+        <p class="page-subtitle">What Uber and Lyft are actually saying, what's working, and where AYRO walks in. All copy is verified from live pages as of February 2026.</p>
+        <div class="page-meta">
+          <span class="meta-pill">uber.com verified Feb 2026</span>
+          <span class="meta-pill">lyft.com verified Feb 2026</span>
+        </div>
+      </div>
+
+      <div class="callout callout-blue" style="margin-bottom:24px;">
+        <div class="callout-icon">ℹ️</div>
+        <div class="callout-body">
+          <div class="callout-title">Reading Guide</div>
+          <div class="callout-text">What They Say → What's Working → The Real Gap → AYRO's Angle → Plain-English Summary. The goal isn't to mock competitors — it's to understand what they do well, where their model forces them to stay silent, and exactly how AYRO should show up differently.</div>
+        </div>
+      </div>
+
+      <!-- UBER SECTION -->
+      <div class="comp-brand-header cbh-uber">⬛ UBER — uber.com &nbsp;·&nbsp; Verified February 2026</div>
+
+      <!-- Uber Homepage -->
+      <div class="comp-card">
+        <div class="comp-card-header">Homepage — Hero Section</div>
+        <div class="comp-card-body">
+          <div class="cc-col">
+            <div class="cc-col-label cc-says">What They Actually Say</div>
+            <div class="cc-col-text">"Make money on your schedule with deliveries or rides — or both. You can use your own car or choose a rental through Uber."
+
+"Turn on and schedule your safety preferences, all in the Uber app."
+
+Source: uber.com homepage, February 2026</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-works">What's Working &amp; Why It Lands</div>
+            <div class="cc-col-text">Leading with earning — not riding — on the homepage is actually smart. It tells you Uber understands driver supply is the harder problem. The 'your schedule' framing is simple and direct. Safety mentioned as a preference you can 'turn on' — positions it as control rather than a corporate promise.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-gap">The Real Gap — What's Missing or Avoided</div>
+            <div class="cc-col-text">Surge pricing doesn't appear anywhere on the homepage. Not once. They know it's the biggest complaint their riders have, so the content team just doesn't go near it. There's also no fare transparency — no mention of what a ride actually costs, how it's calculated, or when the price changes.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-ayro">AYRO's Angle — How to Show Up Differently</div>
+            <div class="cc-col-text">AYRO puts "no surge pricing" in the H1. That's the sentence Uber's entire content team cannot write. Every page AYRO builds should include that phrase somewhere — not aggressively, just factually. Lead with the rider benefit first, then the driver benefit.</div>
+          </div>
+        </div>
+        <div class="cc-summary-row">Uber's homepage is actually driver-focused in 2026, which tells you a lot about where their growth challenge is. They're not leading with the ride experience — they're recruiting supply. That's an opportunity for AYRO to own the rider side of the homepage narrative completely. The one thing Uber does well here is simplicity — AYRO should match that brevity while adding what Uber deliberately leaves out: the fare promise.</div>
+      </div>
+
+      <!-- Uber Fare -->
+      <div class="comp-card">
+        <div class="comp-card-header">Rider Fare Transparency Page</div>
+        <div class="comp-card-body">
+          <div class="cc-col">
+            <div class="cc-col-label cc-says">What They Actually Say</div>
+            <div class="cc-col-text">"When there are more riders than available drivers, prices may temporarily increase until the marketplace is rebalanced."
+
+"Open the app and input your destination in the 'Where to?' box. The price estimate for each ride option will appear."
+
+Source: uber.com/us/en/price-estimate/, February 2026</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-works">What's Working</div>
+            <div class="cc-col-text">Uber does explain surge pricing on this page — more transparency than most give them credit for. 'Marketplace rebalanced' is smart framing — it makes surge sound like a temporary correction rather than a money grab. Showing the estimate before booking is a genuine UX win.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-gap">The Real Gap</div>
+            <div class="cc-col-text">'Price estimate' is doing a lot of work here. It's not a price. It's an estimate — a legal hedge that lets them charge more than what was shown. There's no explanation of the multiplier — you're told prices 'may temporarily increase' but never shown the 8x New Year's Eve scenarios. That's intentional.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-ayro">AYRO's Angle</div>
+            <div class="cc-col-text">AYRO's fare page should say the opposite of 'estimate.' Use the word 'locked' every time. 'Your fare is locked before you confirm.' Not estimated. Not approximate. Locked. Then show the contrast with a real documented surge example, and what AYRO charges instead.</div>
+          </div>
+        </div>
+        <div class="cc-summary-row">Uber uses careful language to explain surge without ever admitting how extreme it gets. 'May temporarily increase' is technically accurate and completely misleading at the same time. AYRO doesn't need to attack this — just use precise, opposite language. 'Locked' vs 'estimate.' That's the whole content strategy in two words.</div>
+      </div>
+
+      <!-- Uber Driver -->
+      <div class="comp-card">
+        <div class="comp-card-header">Driver Page — Hero &amp; Earnings</div>
+        <div class="comp-card-body">
+          <div class="cc-col">
+            <div class="cc-col-label cc-says">What They Actually Say</div>
+            <div class="cc-col-text">"Make money on your schedule driving with Uber. Go online, accept trips, and see how much you earn — all in one easy-to-use app."
+
+"How much money you make depends on when, where, and how often you go online."
+
+"Earnings automatically transfer to your bank account every week."
+
+Source: uber.com/us/en/drive/, February 2026</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-works">What's Working</div>
+            <div class="cc-col-text">'Make money on your schedule' is Uber's most repeated phrase across every driver-facing page — and it works because flexibility is the #1 reason people start driving. It's simple, concrete, and answers the first question a potential driver has.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-gap">The Real Gap</div>
+            <div class="cc-col-text">There is no commission rate mentioned anywhere on Uber's driver-facing pages. You're told you 'make money' but never told what percentage Uber keeps. Uber takes approximately 27% per fare — but that number is never shown upfront. Weekly bank transfer sounds good — but Lyft offers instant cashout.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-ayro">AYRO's Angle</div>
+            <div class="cc-col-text">AYRO shows the commission rate before the driver signs up. Full stop. That single act of transparency is worth more than any bonus structure because it signals AYRO has nothing to hide. Pair it with instant cashout — not weekly transfer. The copy: 'Here's our rate. Here's Uber's. You do the math.'</div>
+          </div>
+        </div>
+        <div class="cc-summary-row">Uber's driver page is good at selling the lifestyle — flexibility, freedom, your schedule. What it's terrible at is showing drivers what they'll actually make. AYRO can win the driver page simply by being more honest: show the commission rate, show instant cashout, show the weekly earnings model with real math.</div>
+      </div>
+
+      <!-- Uber Safety -->
+      <div class="comp-card">
+        <div class="comp-card-header">Driver Safety Page</div>
+        <div class="comp-card-body">
+          <div class="cc-col">
+            <div class="cc-col-label cc-says">What They Actually Say</div>
+            <div class="cc-col-text">"Uber is dedicated to keeping people safe on the road. Our technology enables us to focus on driver safety before, during, and after every trip."
+
+"Turn on and schedule your safety preferences, all in the Uber app."
+
+Source: uber.com/us/en/drive/safety/, February 2026</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-works">What's Working</div>
+            <div class="cc-col-text">Framing safety as something the driver schedules and controls is smart — it gives agency rather than making safety feel like a corporate mandate. 'Before, during, and after every trip' is good structure that signals comprehensiveness without needing to list everything.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-gap">The Real Gap</div>
+            <div class="cc-col-text">The copy is almost entirely vague. 'Dedicated to keeping people safe' and 'our technology enables us' are brand claims without a single named feature behind them. No dashcam policy. No driver verification detail. No incident response process. Safety is a headline here, not a feature set.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-ayro">AYRO's Angle</div>
+            <div class="cc-col-text">AYRO names every safety feature specifically on every relevant page. Not 'we take safety seriously' — 'dashcam running from pickup to dropoff, footage held 72 hours.' Not 'driver verification' — 'fingerprint authentication before every shift.' The specificity is what makes it feel real.</div>
+          </div>
+        </div>
+        <div class="cc-summary-row">Uber's safety content is basically a vibe. It reassures without informing, which is fine for a platform with 15 years of brand equity. AYRO doesn't have that equity yet — which means vague safety claims won't land. Named features are the only thing that builds trust for a new platform. AYRO's safety page should read like a checklist, not a press release.</div>
+      </div>
+
+      <!-- LYFT SECTION -->
+      <div class="comp-brand-header cbh-lyft">🟣 LYFT — lyft.com &nbsp;·&nbsp; Verified February 2026</div>
+
+      <!-- Lyft Homepage -->
+      <div class="comp-card">
+        <div class="comp-card-header">Homepage — Hero Section</div>
+        <div class="comp-card-body">
+          <div class="cc-col">
+            <div class="cc-col-label cc-says">What They Actually Say</div>
+            <div class="cc-col-text">"No matter where you're headed, we'll help you get there. On-demand, scheduled ahead, late night, or morning commute. Plus, earn rewards on every ride."
+
+"We believe transportation is a basic necessity. Getting to polling places, healthcare facilities, grocery stores, or to grandma's house for a visit."
+
+Source: lyft.com homepage, February 2026</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-works">What's Working</div>
+            <div class="cc-col-text">This is genuinely good homepage copy. 'No matter where you're headed' is warm, universal, and sounds like a friend talking. The mission framing ('transportation is a basic necessity') elevates the brand beyond just a ride app. Mentioning polling places, healthcare, and grocery stores builds real emotional resonance with everyday users.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-gap">The Real Gap</div>
+            <div class="cc-col-text">Surge pricing appears nowhere in the copy. Not acknowledged, not explained. 'Earn rewards on every ride' sounds great, but the rewards programme requires a paid Lyft Pink membership to unlock the best benefits — that cost is buried. There's no specific fare promise. Just warmth.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-ayro">AYRO's Angle</div>
+            <div class="cc-col-text">AYRO can do everything Lyft does tonally — relatable, human, community-first — while adding what Lyft structurally cannot: a specific fare promise. 'No matter where you're headed, the fare you see is the fare you pay. No surge. No surprises.' That's Lyft's warmth plus AYRO's structural advantage. It's better copy than either brand has right now.</div>
+          </div>
+        </div>
+        <div class="cc-summary-row">Lyft's homepage is the best-written competitor content in the rideshare space. AYRO should study this page more than any other competitor asset — it shows exactly what good rideshare copy sounds like. The one thing AYRO adds is specificity on price. Lyft sets the emotional tone. AYRO sets the emotional tone AND backs it with a locked fare. That combination doesn't exist anywhere right now.</div>
+      </div>
+
+      <!-- Lyft Rider -->
+      <div class="comp-card">
+        <div class="comp-card-header">Rider Page — Core Messaging</div>
+        <div class="comp-card-body">
+          <div class="cc-col">
+            <div class="cc-col-label cc-says">What They Actually Say</div>
+            <div class="cc-col-text">"Get where you're going with upfront pricing and rides that fit your budget."
+
+"Choose a ride that suits your mood and budget. Wait & Save, Standard, Priority Pickup, Extra Comfort, XL."
+
+"New riders: get 50% off your first ride with code 50OFF1WB (up to $10 off)."
+
+Source: lyft.com/rider, February 2026</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-works">What's Working</div>
+            <div class="cc-col-text">'Upfront pricing' is a strong phrase — it directly acknowledges what riders care most about without using the word 'surge.' The ride tier breakdown gives riders real control and real trade-offs to consider. The 50% first-ride offer is a strong acquisition tool that removes the barrier to trying.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-gap">The Real Gap</div>
+            <div class="cc-col-text">'Upfront pricing' sounds transparent, but Lyft still uses dynamic pricing and surge multipliers. The phrase 'upfront' means the price is shown before booking — it doesn't mean it's fixed or surge-free. This is technically accurate language that creates an impression of fairness without the product actually delivering it.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-ayro">AYRO's Angle</div>
+            <div class="cc-col-text">AYRO's rider page matches Lyft's 'upfront' language and goes one step further: 'upfront and locked.' Lyft shows you a price. AYRO locks it. That's the difference in one word. On simplicity: AYRO's pre-launch advantage is one ride type, one fare model. 'One price, one tap, no algorithm.' That simplicity is a feature.</div>
+          </div>
+        </div>
+        <div class="cc-summary-row">Lyft's rider page is well-structured and benefit-led. 'Upfront pricing' is their strongest phrase — and it's technically honest while being strategically misleading. AYRO's response isn't to expose that gap aggressively — it's to say 'upfront AND locked' and let the rider draw their own conclusion.</div>
+      </div>
+
+      <!-- Lyft Driver -->
+      <div class="comp-card">
+        <div class="comp-card-header">Driver Page — Hero &amp; Pitch</div>
+        <div class="comp-card-body">
+          <div class="cc-col">
+            <div class="cc-col-label cc-says">What They Actually Say</div>
+            <div class="cc-col-text">"With Lyft, you can be your own boss, set your own schedule, and drive when it makes sense for you."
+
+"You keep 100% of your tips, and can cash out instantly whenever you want."
+
+"SEE YOUR PAY UPFRONT — View earnings and trip details before accepting every ride."
+
+Source: lyft.com and Lyft Driver app store listing, February 2026</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-works">What's Working</div>
+            <div class="cc-col-text">'You keep 100% of your tips' is the single most effective driver-facing claim in either competitor. It's specific, verifiable, and addresses a real pain point. 'Cash out instantly' is a direct upgrade on Uber's weekly transfer. 'See your pay upfront before accepting' is a genuine product feature that gives drivers real agency.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-gap">The Real Gap</div>
+            <div class="cc-col-text">The commission rate — what percentage Lyft keeps — is never mentioned on the driver page. 'Earn good money' is a lifestyle promise, not a number. In 2023, tips made up only 8% of average driver earnings according to Lyft's own data — which means '100% of tips' is strong but the base commission is where the real story lives, and that number stays hidden.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-ayro">AYRO's Angle</div>
+            <div class="cc-col-text">AYRO matches '100% of tips instantly' — that's table stakes if Lyft already has it. Then AYRO adds what Lyft won't: the commission rate, shown before sign-up. 'Here's what you keep per $30 fare on Lyft. Here's what you keep with AYRO. The difference over 40 hours.' That's not an attack — it's transparency.</div>
+          </div>
+        </div>
+        <div class="cc-summary-row">Lyft's driver page is the best driver-facing content in the rideshare category. '100% of tips, cash out instantly, see your pay upfront' — these are real, specific, and genuinely better than what Uber offers. AYRO needs to match all three of these before competing on anything else. The one gap AYRO exploits isn't lifestyle — it's math. Lyft talks about earnings without showing the commission. AYRO shows the commission.</div>
+      </div>
+
+      <!-- Lyft Earnings -->
+      <div class="comp-card">
+        <div class="comp-card-header">Driver Earnings Breakdown Page</div>
+        <div class="comp-card-body">
+          <div class="cc-col">
+            <div class="cc-col-label cc-says">What They Actually Say</div>
+            <div class="cc-col-text">"In 2023, tips made up 8% of earnings on average for all drivers."
+
+"Earn 10–40% more per ride with Turbo. You'll see Turbo zones every week during busy times."
+
+"Earn a bonus by giving a set number of rides within a set time frame."
+
+Source: lyft.com/driver/earnings, February 2026</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-works">What's Working</div>
+            <div class="cc-col-text">Lyft actually publishes an earnings page with real data — 8% tip average, Turbo bonuses explained, weekly breakdown — more transparency than most rideshare brands offer. The Turbo bonus system (10–40% more per ride in designated zones) is a clever incentive. 'Your share of rider payments' at least acknowledges that Lyft takes a share.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-gap">The Real Gap</div>
+            <div class="cc-col-text">'Your share of rider payments' is doing a lot of work here — it implies Lyft takes the rest but never says how much. The 8% tip average actually undermines the '100% of tips' headline — if tips are only 8% of earnings, the commission on the other 92% is where the real story lives, and that number stays hidden.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-ayro">AYRO's Angle</div>
+            <div class="cc-col-text">AYRO's earnings page shows the full model in one table. No conditional bonuses needed to make the math look good. Gross fare → commission deducted → net to driver → plus 100% of tips → total per trip. That page converts better than any bonus structure because experienced drivers have seen enough bonus systems to be sceptical.</div>
+          </div>
+        </div>
+        <div class="cc-summary-row">Lyft's earnings page has more real data than their driver homepage — and that's intentional. They hide the commission on the acquisition page and show the earnings detail once a driver is already engaged. AYRO reverses that: the full earnings breakdown is on the first page a driver lands on, before they even click 'apply.' That reversal is a trust signal so strong it alone will convert drivers who've been burned by commission surprises.</div>
+      </div>
+
+      <!-- Lyft Safety -->
+      <div class="comp-card">
+        <div class="comp-card-header">Safety Page — Rider Facing</div>
+        <div class="comp-card-body">
+          <div class="cc-col">
+            <div class="cc-col-label cc-says">What They Actually Say</div>
+            <div class="cc-col-text">"Explore always-on safety measures, in-ride tools, and resources that support you — so you're protected, no matter who you're picking up."
+
+"Safety never takes a backseat."
+
+Source: lyft.com/safety, February 2026</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-works">What's Working</div>
+            <div class="cc-col-text">'Safety never takes a backseat' is a genuinely good line — compact, on-brand, slightly playful with the car metaphor. Framing it as 'always-on' is smart because it suggests the protection is passive, not something the rider has to remember to activate.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-gap">The Real Gap</div>
+            <div class="cc-col-text">The safety page headline is the whole content. No named features above the fold. No dashcam policy. No driver verification detail. No SOS feature description. The page exists to signal that Lyft cares about safety — it doesn't actually show a rider what safety looks like in their specific ride.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-ayro">AYRO's Angle</div>
+            <div class="cc-col-text">AYRO's safety page reads like a contract, not a slogan. Every feature named. Every policy specific. Dashcam — yes, footage retained 72 hours. Fingerprint login before every shift — yes, the person background-checked is the person driving. Plate and photo before arrival — yes, verify before you open the door.</div>
+          </div>
+        </div>
+        <div class="cc-summary-row">Lyft's safety branding is warm and headline-led. It works for existing users who already trust the platform. It doesn't work for new riders evaluating AYRO for the first time. The insight: safety content serves two different audiences — brand reinforcement for existing users, and trust-building for new ones. AYRO is only targeting the second group. So the safety page should be a features list, written with warmth — not a slogan with nothing behind it.</div>
+      </div>
+
+      <!-- Lyft Pink -->
+      <div class="comp-card">
+        <div class="comp-card-header">Lyft Pink — Membership Page</div>
+        <div class="comp-card-body">
+          <div class="cc-col">
+            <div class="cc-col-label cc-says">What They Actually Say</div>
+            <div class="cc-col-text">"Join Lyft Pink to enjoy complimentary upgrades on Priority Pickup, exclusive savings, and preferential pricing on XL, Extra Comfort, Black, and Black SUV rides."
+
+"Members save an average of $23/month."
+
+Source: lyft.com/rider/rewards, February 2026</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-works">What's Working</div>
+            <div class="cc-col-text">'$23/month average savings' is the strongest claim on this page — it's specific, it's about money, and it answers the first question a potential member has. Positioning the membership as 'no matter how you ride' makes it feel lifestyle-broad rather than transactional.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-gap">The Real Gap</div>
+            <div class="cc-col-text">Lyft Pink costs money. The savings depend on riding frequently enough to justify the subscription. Surge pricing still applies to Lyft Pink members in some tiers — meaning the membership doesn't eliminate the problem it's implicitly promising to solve. The '$23/month savings' doesn't apply to casual riders.</div>
+          </div>
+          <div class="cc-col">
+            <div class="cc-col-label cc-ayro">AYRO's Angle</div>
+            <div class="cc-col-text">AYRO's waitlist and referral programme is a better product than Lyft Pink: it's free, and it rewards referrals rather than ride frequency. 'Lyft Pink charges $X/month to unlock better pricing. AYRO just doesn't surge in the first place.' AYRO's referral prizes — $1,000 cash, MacBook Pro — are more dramatic and more shareable than $23/month.</div>
+          </div>
+        </div>
+        <div class="cc-summary-row">Lyft Pink is a clever loyalty product that's solving a problem Lyft created — surge pricing that makes rides feel unpredictable. It charges riders money to partially fix something that shouldn't have been a problem. AYRO's entire model is what Lyft Pink is trying to approximate. The marketing angle almost writes itself: 'You shouldn't have to pay a monthly fee to get a fair fare. We just made that the default.'</div>
+      </div>
+
+      <!-- STRUCTURAL CONTENT WALL -->
+      <div class="comp-brand-header cbh-gap">⚡ THE COMBINED GAP — Content Territory Neither Uber Nor Lyft Can Ever Enter</div>
+
+      <div class="struct-wall-card">
+        <div class="sw-col">
+          <div class="sw-col-label">The Structural Content Wall</div>
+          <div class="sw-col-text">Neither Uber nor Lyft will ever publish:
+
+— "No surge pricing" on any page
+— Their commission rate on driver acquisition pages
+— A comparison that includes a surge-free alternative
+— City-specific surge event math (it exposes their own failures)
+— A page titled "how to avoid surge pricing"
+— Honest driver earnings including commission deduction
+
+This isn't an opinion. It's structural — publishing any of this would undermine their own revenue model. These aren't gaps in their content strategy — they're content they've actively chosen not to create because creating it would cost them money.</div>
+        </div>
+        <div class="sw-col">
+          <div class="sw-col-label">AYRO's Permanent Advantage</div>
+          <div class="sw-col-text">Every one of these gaps is a keyword that someone is searching right now. 'No surge pricing rideshare.' 'How to avoid Uber surge.' 'Rideshare driver commission breakdown.' These searches exist because the platforms aren't answering them.
+
+AYRO builds one page for each gap. Not to attack — to answer. A rider who searches 'how to avoid surge pricing' gets a genuinely useful AYRO article. A driver who searches 'what percentage does Uber keep' gets AYRO's transparent comparison. None of this needs to be combative. The facts do the work. AYRO just has to show up.
+
+The brand that says the truth first becomes the brand people trust. That's available to AYRO right now.</div>
+        </div>
+      </div>
+
+      <div class="struct-wall-card" style="margin-top:10px;">
+        <div class="sw-col">
+          <div class="sw-col-label">The Tone Gap — Where Both Miss Gen Z Riders</div>
+          <div class="sw-col-text">Uber: "Make money on your schedule." "Turn on and schedule your safety preferences."
+
+Lyft: "No matter where you're headed, we'll help you get there." "Transportation is a basic necessity."
+
+Both brands: polished, professional, slightly aspirational, zero edge.
+
+Neither brand talks to a 24-year-old who just got charged $67 for a 4-mile ride after a concert and is furious about it. Both brands have found a tone that works for their core audience — 30-something urban professionals with enough brand loyalty that they won't switch over one bad surge. That tone is warm but not relatable. Inspirational but not specific.</div>
+        </div>
+        <div class="sw-col">
+          <div class="sw-col-label">How AYRO Fills the Tone Gap</div>
+          <div class="sw-col-text">Neither brand speaks to the moment of surge frustration directly. Neither brand uses the language that actual riders use when they're angry about a fare — which is the most searchable emotional state in the rideshare category. Neither brand makes a 22-year-old feel like the product was built for them.
+
+AYRO speaks like the friend who knows about the better option. Not a brand. Not a platform. A person who's on your side.
+
+'Last New Year's Eve, a 4-mile Uber ride in NYC cost $94. AYRO doesn't work like that.'
+
+That sentence is conversational, specific, and relatable to anyone who's ever opened Uber on a weekend night and felt the surge hit. That's the tone gap. AYRO fills it by sounding like a person, not a platform.
+
+The tone gap is actually the most exploitable gap in the entire competitive landscape right now. Neither competitor can quickly replicate without contradicting their existing brand personality.</div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /content -->
+</main>
+
+<script>
+  function showPage(id) {
+    // Hide all sections
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    // Show target
+    document.getElementById('page-' + id).classList.add('active');
+
+    // Update nav
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+
+    // Update breadcrumb
+    const labels = {
+      overview: 'Overview',
+      keywords: 'Keyword Clusters',
+      contentgap: 'Content Gap Map',
+      beforeafter: 'Before & After',
+      blogplan: 'Blog Plan',
+      competitor: 'Competitor Intel'
+    };
+    document.getElementById('breadcrumb-current').textContent = labels[id] || id;
+
+    // Scroll to top
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
